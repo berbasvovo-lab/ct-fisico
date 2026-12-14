@@ -10,17 +10,16 @@ Itens **não confirmados** ficam ocultos no site. Depois de confirmar, publique 
 | --- | --- | --- |
 | Nome | CT Físico – Centro de Treinamento | Google, Instagram |
 | Endereço | Av. Maria Fernandes Cavalari, 2022 – Jardim Morumbi, Marília – SP, 17526-431 | Google Maps |
-| Telefone/WhatsApp | (14) 99602-2442 | Informado no briefing e no Google |
+| Telefone/WhatsApp | (14) 99772-2202 | Confirmado em 14/12/2026 (é o mesmo da bio do Instagram) |
 | Nota | 4,7 com 241 avaliações | Google Maps, em 12/12/2026 |
 | Horário | Seg a sex 5h–22h · Sáb 9h–12h · Dom fechado | Google Maps |
 | Modalidades | Musculação, Funcional, Fitdance, G.A.P e Ritbox | Bio do Instagram |
 
 ## Divergências encontradas: confirmar com urgência
 
-1. **Número de WhatsApp.**
-   - O briefing e o Google trazem **(14) 99602-2442**.
-   - O link da bio do Instagram aponta para **(14) 99772-2202**.
-   - O site usa o primeiro. Se o correto for outro, altere `whatsappNumber` e `phone` em `src/config/business.ts`.
+1. **Número de WhatsApp (resolvido em 14/12/2026).**
+   - O número oficial é **(14) 99772-2202**, o mesmo do link da bio do Instagram, e o site já usa esse número.
+   - O briefing e a ficha do Google traziam **(14) 99602-2442**. Peça à academia para atualizar o telefone na ficha do Google Maps, para os dois lugares mostrarem o mesmo número.
 2. **Abertura em dias úteis.**
    - O Google informa **5h**; o Wellhub informa **6h**.
    - O site usa 5h. Ajuste no painel, em **Horários**.

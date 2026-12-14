@@ -15,9 +15,9 @@ export const business = {
   name: "CT Físico",
   fullName: "CT Físico – Centro de Treinamento",
   segment: "Academia e condicionamento físico",
-  phoneDisplay: "(14) 99602-2442",
-  phoneE164: "+5514996022442",
-  whatsappNumber: "5514996022442",
+  phoneDisplay: "(14) 99772-2202",
+  phoneE164: "+5514997722202",
+  whatsappNumber: "5514997722202",
   instagramUrl: "https://www.instagram.com/ct.fisico/",
   instagramHandle: "@ct.fisico",
   address: {
