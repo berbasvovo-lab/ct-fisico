@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { academia } from "@/config/academia";
 import { business, links } from "@/config/business";
 import { InstagramIcon, SectionHeading, btn } from "./ui-bits";
 import { LeadForm } from "./lead-form";
@@ -36,14 +37,14 @@ export function Contact({ interests }: { interests: string[] }) {
 
           <div className="mt-12 border border-white/10 bg-coal p-7">
             <InstagramIcon className="size-8 text-white" />
-            <p className="display mt-4 text-3xl text-white">Treinos, aulas e avisos no Instagram</p>
-            <p className="mt-2 text-mute">Acompanhe a rotina da academia e as novidades das turmas.</p>
+            <p className="display mt-4 text-3xl text-white">{academia.textos.instagramTitulo}</p>
+            <p className="mt-2 text-mute">{academia.textos.instagramTexto}</p>
             <TrackedLink href={business.instagramUrl} target="_blank" rel="noopener noreferrer" label="instagram-bloco" className={cn(btn.base, btn.ghost, "mt-6")}>
               Seguir {business.instagramHandle}
             </TrackedLink>
           </div>
           <p className="mt-6 text-sm text-mute">
-            Aluno da CT Físico? <Link href="/indique" className="text-white underline underline-offset-2">Indique um amigo</Link>.
+            Treina na {business.name}? <Link href="/indique" className="text-white underline underline-offset-2">Indique um amigo</Link>.
           </p>
         </div>
 

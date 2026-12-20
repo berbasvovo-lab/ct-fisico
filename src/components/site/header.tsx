@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { business } from "@/config/business";
 import { Logo } from "./logo";
 import { TrackedLink } from "./wa-link";
 import { btn } from "./ui-bits";
@@ -76,7 +77,7 @@ export function Header({ nav, logoUrl, top }: { nav: NavItem[]; logoUrl?: string
       </a>
       {top}
       <div className="container-site flex h-[4.5rem] items-center justify-between gap-6">
-        <Link href="/" className="shrink-0" aria-label="CT Físico — página inicial">
+        <Link href="/" className="shrink-0" aria-label={`${business.name} — página inicial`}>
           <Logo logoUrl={logoUrl} />
         </Link>
 
@@ -99,7 +100,7 @@ export function Header({ nav, logoUrl, top }: { nav: NavItem[]; logoUrl?: string
                       <motion.span
                         layoutId="nav-active"
                         aria-hidden
-                        className="absolute inset-x-2.5 bottom-0.5 h-0.5 bg-red"
+                        className="absolute inset-x-2.5 bottom-0.5 h-0.5 bg-brand"
                         transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
                       />
                     ) : null}
@@ -144,7 +145,7 @@ export function Header({ nav, logoUrl, top }: { nav: NavItem[]; logoUrl?: string
                           href={item.href}
                           onClick={() => setOpen(false)}
                           aria-current={isActive ? "location" : undefined}
-                          className={cn("display flex items-center justify-between py-3.5 text-3xl transition-colors hover:text-red", isActive ? "text-red" : "text-white")}
+                          className={cn("display flex items-center justify-between py-3.5 text-3xl transition-colors hover:text-brand", isActive ? "text-brand" : "text-white")}
                         >
                           {item.label}
                         </Link>
@@ -164,7 +165,7 @@ export function Header({ nav, logoUrl, top }: { nav: NavItem[]; logoUrl?: string
       </div>
 
       {/* progresso de leitura da página */}
-      <motion.div aria-hidden style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-red" />
+      <motion.div aria-hidden style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand" />
     </motion.header>
   );
 }

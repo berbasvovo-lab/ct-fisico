@@ -5,11 +5,11 @@ import { business, fullAddress } from "@/config/business";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
-  description: "Como a CT Físico trata os dados pessoais coletados pelo site, conforme a LGPD.",
+  description: `Como a ${business.name} trata os dados pessoais coletados pelo site, conforme a LGPD.`,
   alternates: { canonical: "/politica-de-privacidade" },
 };
 
-const updated = "12 de dezembro de 2026";
+const updated = "19 de dezembro de 2026";
 
 /**
  * Modelo de política adequado à LGPD (Lei 13.709/2018).
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
     <>
       <PageHero title="Política de Privacidade" intro={`Atualizada em ${updated}.`} crumbs={[{ label: "Política de Privacidade" }]} />
       <article className="bg-ink py-16 md:py-24">
-        <div className="container-site max-w-3xl space-y-10 text-lg leading-relaxed text-white/85 [&_h2]:display [&_h2]:text-3xl [&_h2]:text-white [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6 [&_ul]:marker:text-red">
+        <div className="container-site max-w-3xl space-y-10 text-lg leading-relaxed text-white/85 [&_h2]:display [&_h2]:text-3xl [&_h2]:text-white [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6 [&_ul]:marker:text-brand">
           <section className="space-y-4">
             <h2>1. Quem trata os seus dados</h2>
             <p>

@@ -3,12 +3,12 @@ import { CalendarDays, MapPin } from "lucide-react";
 import { getContent } from "@/lib/content/get-content";
 import { EmptyState, PageHero } from "@/components/site/page-hero";
 import { JsonLd } from "@/lib/seo";
-import { business, fullAddress } from "@/config/business";
+import { business, fullAddress, cityState } from "@/config/business";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Eventos",
-  description: "Calendário de eventos, aulões e atividades especiais da CT Físico em Marília – SP.",
+  description: `Calendário de eventos e atividades especiais da ${business.name} em ${cityState}.`,
   alternates: { canonical: "/eventos" },
 };
 
@@ -44,14 +44,14 @@ export default async function EventsPage() {
               {events.map((e) => (
                 <li key={e.id} className="grid gap-4 py-8 md:grid-cols-[16rem_1fr]">
                   <p className="flex items-start gap-2 text-white">
-                    <CalendarDays className="mt-0.5 size-5 shrink-0 text-red" aria-hidden />
+                    <CalendarDays className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
                     <time dateTime={e.startsAt} className="first-letter:uppercase">{fmt(e.startsAt)}</time>
                   </p>
                   <div>
                     <h2 className="display text-3xl text-white">{e.title}</h2>
                     {e.description ? <p className="mt-2 max-w-2xl text-mute">{e.description}</p> : null}
                     <p className="mt-3 flex items-center gap-2 text-sm text-white/80">
-                      <MapPin className="size-4 text-red" aria-hidden /> {e.location || business.address.street}
+                      <MapPin className="size-4 text-brand" aria-hidden /> {e.location || business.address.street}
                     </p>
                   </div>
                 </li>

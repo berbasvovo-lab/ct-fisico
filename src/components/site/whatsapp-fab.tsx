@@ -63,7 +63,7 @@ export function WhatsappFab() {
             className="absolute bottom-[4.5rem] right-0 w-[min(20rem,calc(100vw-2rem))] origin-bottom-right border border-white/10 bg-coal shadow-2xl"
           >
             <div className="bg-[#0b6b3a] px-5 py-4">
-              <p className="sub text-lg font-semibold uppercase text-white">CT Físico</p>
+              <p className="sub text-lg font-semibold uppercase text-white">{business.name}</p>
               <p className="text-sm text-white/85">Escolha o assunto. A mensagem já vai pronta.</p>
             </div>
             <motion.ul

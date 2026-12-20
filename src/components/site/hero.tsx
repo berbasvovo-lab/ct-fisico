@@ -16,6 +16,8 @@ import { Img as Image } from "./img";
 import { track } from "@/lib/analytics-client";
 import { CountUp } from "./motion";
 import type { SiteContent } from "@/lib/content/types";
+import { academia } from "@/config/academia";
+import { business } from "@/config/business";
 import { waMessages } from "@/lib/whatsapp";
 import { summarizeHours } from "@/lib/hours";
 import { OpenBadge } from "./open-status";
@@ -26,8 +28,8 @@ import { cn } from "@/lib/utils";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
- * Abertura em palco: título grande, atleta no centro dentro do círculo vermelho
- * do selo e cartões com dados reais (Google, modalidades, horário, aberto agora)
+ * Abertura em palco: título grande, atleta no centro dentro do anel da
+ * marca e cartões com dados reais (Google, modalidades, horário, aberto agora)
  * que entram saindo do atleta e respondem ao mouse em profundidades diferentes.
  */
 export function Hero({ content }: { content: SiteContent }) {
@@ -92,14 +94,14 @@ export function Hero({ content }: { content: SiteContent }) {
         {...fade(1.2)}
         className="sub pointer-events-none absolute left-[3vw] top-1/2 hidden -translate-y-1/2 rotate-180 text-xs uppercase tracking-[0.6em] text-white/35 [writing-mode:vertical-rl] xl:block"
       >
-        Marília · SP
+        {business.address.city} · {business.address.state}
       </motion.p>
       <motion.p
         aria-hidden
         {...fade(1.2)}
         className="sub pointer-events-none absolute right-[3vw] top-1/2 hidden -translate-y-1/2 text-xs uppercase tracking-[0.6em] text-white/35 [writing-mode:vertical-rl] xl:block"
       >
-        Jardim Morumbi
+        {business.address.neighborhood}
       </motion.p>
 
       <motion.div style={{ y: titleY }} className="container-site relative z-0 text-center">
@@ -111,19 +113,19 @@ export function Hero({ content }: { content: SiteContent }) {
         </h1>
       </motion.div>
 
-      {/* Palco: círculo do selo, atleta e cartões */}
+      {/* Palco: anel da marca, atleta e cartões */}
       <motion.div
         style={{ scale: stageScale }}
         className="relative z-10 mx-auto -mt-[4vh] h-[min(62svh,560px)] w-full max-w-[72rem] origin-bottom md:h-[min(66svh,640px)] lg:-mt-[13vh] lg:h-[74svh] lg:max-h-[760px]"
       >
-        <RedRing reduce={reduce} />
+        <BrandRing reduce={reduce} />
 
         <motion.div style={{ x: photoX, y: photoY }} className="absolute inset-y-0 left-1/2 aspect-[15/16] h-full -translate-x-1/2">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 70, filter: "blur(14px) brightness(0.2)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px) brightness(1)" }}
             transition={{ duration: 1.3, delay: 0.25, ease: EASE }}
-            className="relative size-full [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,#000_20%),radial-gradient(ellipse_56%_62%_at_50%_45%,#000_55%,transparent_100%)]"
+            className="relative size-full [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent_17%,#000_28%),radial-gradient(ellipse_56%_62%_at_50%_45%,#000_55%,transparent_100%)]"
           >
             <Image
               src={texts.heroImageUrl}
@@ -147,12 +149,16 @@ export function Hero({ content }: { content: SiteContent }) {
 
         {hoursSummary[0] ? (
           <FloatCard side="left" className="left-[6%] top-[50%] hidden md:block lg:left-[10%] lg:top-[47%]" rotate={7} depth={20} delay={1.16} sx={sx} sy={sy} active={inView} reduce={reduce} icon={<Clock className="size-5" />} label={hoursSummary[0].label}>
-            <span className="display text-3xl leading-none">{hoursSummary[0].time}</span>
+            <span className="display block text-2xl leading-[1.1]">
+              {hoursSummary[0].periods.map((p) => (
+                <span key={p} className="block">{p}</span>
+              ))}
+            </span>
           </FloatCard>
         ) : null}
 
-        <FloatCard side="right" className="right-[4%] top-[54%] hidden md:block lg:right-[9%] lg:top-[51%]" rotate={-7} depth={24} delay={1.24} sx={sx} sy={sy} active={inView} reduce={reduce} label="Agora">
-          <OpenBadge hours={hours} special={specialHours} className="sub text-lg font-semibold uppercase tracking-wide" />
+        <FloatCard side="right" className="right-[4%] top-[54%] hidden md:block lg:right-[9%] lg:top-[44%] xl:top-[51%]" rotate={-7} depth={24} delay={1.24} sx={sx} sy={sy} active={inView} reduce={reduce} label="Agora">
+          <OpenBadge stacked hours={hours} special={specialHours} className="sub text-lg font-semibold uppercase tracking-wide" />
         </FloatCard>
 
         {/* Luz de palco por cima, em "screen": clareia foto e fundo por igual, sem recorte */}
@@ -182,14 +188,17 @@ export function Hero({ content }: { content: SiteContent }) {
         </motion.div>
 
         <motion.div {...fade(1.4)} className="flex flex-col gap-3 lg:items-end lg:pr-20">
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:*:whitespace-nowrap lg:justify-end">
             <TrackedLink href="#agendar" label="hero-conhecer" className={cn(btn.base, btn.primary, "gap-3 px-7")}>
-              Quero conhecer a academia
+              {academia.textos.heroBotaoConhecer}
               <Chevrons reduce={reduce} />
+            </TrackedLink>
+            <TrackedLink href="#planos" label="hero-planos" className={cn(btn.base, btn.ghost)}>
+              {academia.textos.heroBotaoPlanos}
             </TrackedLink>
             <WaLink message={waMessages.general} label="hero" className={cn(btn.base, btn.ghost)}>
               <WhatsappIcon className="size-5" />
-              WhatsApp
+              {academia.textos.heroBotaoWhatsapp}
             </WaLink>
           </div>
           <a
@@ -198,7 +207,7 @@ export function Hero({ content }: { content: SiteContent }) {
             className="group inline-flex min-h-11 w-fit items-center gap-2 text-[15px] text-white/75 transition-colors hover:text-white"
           >
             Não sabe por onde começar?
-            <span className="font-semibold text-white underline decoration-red decoration-2 underline-offset-4">Faça o teste</span>
+            <span className="font-semibold text-white underline decoration-brand decoration-2 underline-offset-4">Faça o teste</span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </a>
         </motion.div>
@@ -207,7 +216,7 @@ export function Hero({ content }: { content: SiteContent }) {
   );
 }
 
-/** Título palavra por palavra; a última palavra leva o vermelho da marca. */
+/** Título palavra por palavra; a última palavra leva a cor da marca. */
 function HeroTitle({ text, reduce }: { text: string; reduce: boolean }) {
   const words = text.split(/\s+/).filter(Boolean);
   return (
@@ -218,7 +227,7 @@ function HeroTitle({ text, reduce }: { text: string; reduce: boolean }) {
           <Fragment key={`${w}-${i}`}>
             <span className="-mt-[0.2em] inline-block overflow-hidden pb-[0.08em] pt-[0.2em] align-bottom">
               <motion.span
-                className={cn("inline-block", i === words.length - 1 && "text-red")}
+                className={cn("inline-block", i === words.length - 1 && "text-brand")}
                 initial={reduce ? false : { y: "110%" }}
                 animate={{ y: "0%" }}
                 transition={{ duration: 0.9, delay: 0.15 + i * 0.07, ease: EASE }}
@@ -234,8 +243,8 @@ function HeroTitle({ text, reduce }: { text: string; reduce: boolean }) {
   );
 }
 
-/** O círculo vermelho do selo CT Físico se desenha atrás do atleta. */
-function RedRing({ reduce }: { reduce: boolean }) {
+/** O anel do perfil da academia se desenha atrás do atleta. */
+function BrandRing({ reduce }: { reduce: boolean }) {
   return (
     <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute left-1/2 top-[6%] aspect-square h-[82%] -translate-x-1/2 -rotate-90">
       <circle cx="50" cy="50" r="49" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="0.25" />
@@ -244,7 +253,7 @@ function RedRing({ reduce }: { reduce: boolean }) {
         cy="50"
         r="49"
         fill="none"
-        stroke="var(--color-red)"
+        stroke="var(--brand)"
         strokeWidth="0.5"
         strokeLinecap="round"
         initial={reduce ? false : { pathLength: 0, opacity: 0 }}
@@ -298,7 +307,7 @@ function FloatCard({
           className="min-w-28 border border-white/10 bg-coal/95 px-3.5 py-3 text-white shadow-[0_24px_40px_-16px_rgba(0,0,0,0.9)] md:min-w-40 md:px-5 md:py-4"
         >
           <span className="sub flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-mute">
-            {icon ? <span className="text-red">{icon}</span> : null}
+            {icon ? <span className="text-brand">{icon}</span> : null}
             {label}
           </span>
           <span className="mt-2 block">{children}</span>

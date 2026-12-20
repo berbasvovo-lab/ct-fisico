@@ -1,5 +1,6 @@
 import { Img as Image } from "./img";
-import { Check } from "lucide-react";
+import { AmenityIcon } from "./amenity-icon";
+import { academia } from "@/config/academia";
 import type { SiteContent } from "@/lib/content/types";
 import { TrackedLink } from "./wa-link";
 import { btn } from "./ui-bits";
@@ -11,13 +12,11 @@ export function About({ content }: { content: SiteContent }) {
     <section id="sobre" aria-labelledby="sobre-title" className="relative bg-ink py-24 md:py-32">
       <div className="container-site grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <div className="relative">
-          <div aria-hidden className="absolute -left-4 -top-4 h-2/3 w-2/3 bg-red md:-left-6 md:-top-6" />
+          <div aria-hidden className="absolute -left-4 -top-4 h-2/3 w-2/3 bg-brand md:-left-6 md:-top-6" />
           <div className="relative aspect-[4/5] overflow-hidden bg-coal">
             <Image src={texts.aboutImageUrl} alt={texts.aboutImageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
-          {content.gallery.some((g) => g.illustrative) ? (
-            <p className="mt-3 text-xs text-mute">Imagem ilustrativa.</p>
-          ) : null}
+          {academia.imagensIlustrativas ? <p className="mt-3 text-xs text-mute">{academia.imagensAviso}</p> : null}
         </div>
 
         <div>
@@ -42,10 +41,10 @@ export function About({ content }: { content: SiteContent }) {
           ) : null}
 
           {texts.amenities.length > 0 ? (
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2" aria-label="Estrutura disponível">
+            <ul className="mt-8 grid gap-x-6 gap-y-3 border-t border-white/10 pt-8 sm:grid-cols-2" aria-label="Estrutura disponível">
               {texts.amenities.map((a) => (
                 <li key={a.label} className="flex items-center gap-2 text-white">
-                  <Check className="size-4 text-red" aria-hidden /> {a.label}
+                  <AmenityIcon name={a.icon} className="size-5 text-brand" /> {a.label}
                 </li>
               ))}
             </ul>

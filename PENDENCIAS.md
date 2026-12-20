@@ -1,66 +1,63 @@
 # Pendências: informações para a academia confirmar
 
-Levantamento feito em 12/12/2026 nas fontes públicas: Perfil da Empresa no Google Maps, Instagram @ct.fisico, Wellhub e Sindimar.
+Levantamento feito em 19/12/2026 nas fontes públicas da **Academia Oficial Fit** (Rua João Bernardo Filho, 31, Marília – SP).
 
-Itens **não confirmados** ficam ocultos no site. Depois de confirmar, publique pelo painel (`/admin`), indicado na coluna “Onde ajustar”.
+Todos os dados do site ficam em `src/config/academia.ts`. O que não foi confirmado está com `published: false` e não aparece.
 
-## Já verificado e publicado
+## Publicado e onde foi verificado
 
 | Dado | Valor | Fonte |
 | --- | --- | --- |
-| Nome | CT Físico – Centro de Treinamento | Google, Instagram |
-| Endereço | Av. Maria Fernandes Cavalari, 2022 – Jardim Morumbi, Marília – SP, 17526-431 | Google Maps |
-| Telefone/WhatsApp | (14) 99772-2202 | Confirmado em 14/12/2026 (é o mesmo da bio do Instagram) |
-| Nota | 4,7 com 241 avaliações | Google Maps, em 12/12/2026 |
-| Horário | Seg a sex 5h–22h · Sáb 9h–12h · Dom fechado | Google Maps |
-| Modalidades | Musculação, Funcional, Fitdance, G.A.P e Ritbox | Bio do Instagram |
+| Endereço | Rua João Bernardo Filho, 31 – Jardim Nazareth, Marília – SP, 17512-759 | Google Maps, Wellhub, página de vendas |
+| Telefone e WhatsApp | (14) 99754-9577 | Google Maps, Wellhub, link da bio do Instagram |
+| Coordenadas | -22.1531828, -49.9512708 | Ficha do Google Maps |
+| Horário | Seg a sex 06h–10h e 16h–21h · Sáb 08h–11h · Dom fechado | Google Maps e Wellhub |
+| Modalidades | Musculação e Fisiculturismo | Wellhub |
+| Comodidades | Armários, chuveiros, itens de higiene pessoal, Wi-Fi | Wellhub |
+| Nota no Google | 4,9 com 27 avaliações | Google Maps, em 19/12/2026 |
+| Nota no Wellhub | 4,71 com 21 avaliações (o briefing trazia 4,65 com 17) | Wellhub, em 19/12/2026 |
+| Planos | Fit Mensal R$ 129,90 · Fit Recorrente Semestral R$ 99,90/mês (total R$ 599,40) · adesão R$ 50,00 | <https://venda.nextfit.com.br/oficialfit> |
+| Aula experimental | Agenda online ativa | Link da bio do Instagram |
+| Logotipo e cores | Preto, branco e verde vivo | Instagram, Facebook e fachada |
 
-## Divergências encontradas: confirmar com urgência
+## Confirmar com a academia
 
-1. **Número de WhatsApp (resolvido em 14/12/2026).**
-   - O número oficial é **(14) 99772-2202**, o mesmo do link da bio do Instagram, e o site já usa esse número.
-   - O briefing e a ficha do Google traziam **(14) 99602-2442**. Peça à academia para atualizar o telefone na ficha do Google Maps, para os dois lugares mostrarem o mesmo número.
-2. **Abertura em dias úteis.**
-   - O Google informa **5h**; o Wellhub informa **6h**.
-   - O site usa 5h. Ajuste no painel, em **Horários**.
-3. **Bairro.**
-   - O Google informa **Jardim Morumbi**.
-   - O Wellhub e o Sindimar citam **Jardim Cavalari / Jardim Cavallari**.
-   - O site usa Jardim Morumbi, o mesmo do Google.
-   - Mantenha o mesmo bairro no site, no Google e nas plataformas parceiras, porque isso ajuda o SEO local.
-
-## Conteúdo oculto aguardando aprovação
-
-| Item | Situação | Onde ajustar |
-| --- | --- | --- |
-| **Planos e preços** | Mensal, Trimestral, Semestral e Anual cadastrados sem valor e ocultos. O site mostra “Consultar valores pelo WhatsApp”. | Painel → Planos |
-| **Formas de pagamento e condições** | Não informadas | Painel → Planos |
-| **Professores** | Nenhum cadastrado; a seção fica oculta. Precisa de nome, foto autorizada, formação e CREF. | Painel → Professores |
-| **Personal trainer** | Citado no Wellhub; cadastrado e oculto | Painel → Modalidades |
-| **Taekwondo, Zumba, Power Jump** | Citados em avaliações ou no Wellhub; não cadastrados | Painel → Modalidades |
-| **Horários das turmas** (Funcional, Fitdance, G.A.P, Ritbox) | O site diz “Consulte os horários das turmas pelo WhatsApp” | Painel → Modalidades → Horários das turmas |
-| **Aula experimental** | Não confirmada; o site oferece “Agendar visita” | Painel → Textos → “Oferece aula experimental” |
-| **Wellhub / TotalPass** | A academia aparece como parceira no Wellhub; falta confirmar se o convênio está ativo | Painel → Textos |
-| **Comodidades** (estacionamento, vestiário, chuveiro, armários, Wi-Fi, ar-condicionado, acessibilidade) | Todas ocultas. O Google indica entrada acessível para cadeirantes. | Painel → Textos → Estrutura e comodidades |
-| **História, missão, diferenciais e tempo de mercado** | Ocultos | Painel → Textos → Destaques |
-| **10 perguntas frequentes** (matrícula, documentos, idade mínima, avaliação física, acompanhamento, iniciantes, estacionamento, vestiário, cancelamento, pagamento) | Cadastradas sem resposta e ocultas | Painel → Perguntas frequentes |
-| **Pontos de referência e estacionamento** | Vazios | Painel → Textos → Localização |
-| **Depoimentos** | Nenhum publicado. Use só comentários reais com autorização do autor, ou ative a integração oficial do Google. | Painel → Avaliações, ou `.env` (Places API) |
+1. **Autorização** para usar nome, logotipo e, depois, publicar o site.
+2. **Planos e preços.** Conferir os valores, a taxa de adesão, o que cada plano inclui e se existe plano **anual** fora da promoção de novembro/2026 (R$ 69,90/mês em média). A promoção já acabou e não está no site.
+3. **Aula experimental.** É gratuita? Quais horários aceitam?
+4. **Telefones antigos.** Guias comerciais mostram (14) 99134-6544, (14) 3113-9339 e (14) 3306-8900. Pedir a correção se não valerem mais.
+5. **Bairro.** Google, Wellhub e página de vendas usam Jardim Nazareth; posts do Instagram citam **Altos do Palmital**.
+6. **Nome principal.** "Academia Oficial Fit" (Wellhub) ou "Oficial Fit - Centro de Treinamento Personalizado" (Google e fachada).
+7. **E-mail.** Há dois públicos: `academiaoficialfit.marilia@gmail.com` e `academia.oficialfitmarilia@gmail.com`. Nenhum foi colocado no site.
+8. **Professores.** Comentários no Google citam "Henrique". Faltam nome completo, CREF, foto e autorização; a seção fica oculta.
+9. **Funcional.** Um post do Instagram fala de treino funcional, mas as fichas não listam essa modalidade.
+10. **Benefícios.** Avaliação física com bioimpedância, avaliação nutricional, pausa do plano e 10% de desconto em produtos apareceram só na promoção de novembro.
+11. **História, estacionamento, acessibilidade, formas de pagamento, cancelamento, documentos, idade mínima e TotalPass.**
+12. **Feriados**, para o aviso de horário especial.
 
 ## Arquivos e acessos necessários
 
-- [ ] **Arquivo original da logo** (SVG, PDF/AI ou PNG grande com fundo transparente). Hoje o site usa o selo da foto de perfil do Instagram @ct.fisico redesenhado em vetor (`src/components/site/logo-badge.tsx`): mesmo desenho e cores, mas a única fonte pública tinha 150 px, então a tipografia é aproximada e a textura desgastada do "CT" foi omitida. Peça à academia para conferir. Com o arquivo original: envie em Painel → Galeria e cole o link em Textos → Logo.
-- [ ] **Fotos reais da academia**: fachada, recepção, musculação, cardio, funcional, vestiários e estacionamento. As fotos atuais são ilustrativas (Unsplash), e o site avisa isso.
-- [ ] Vídeo curto ou tour 360° (opcional).
-- [ ] **Place ID do Google** e chave da Places API, para atualizar a nota e as avaliações automaticamente.
-- [ ] **Domínio**: o site supõe `ctfisico.com.br`. Ajuste `NEXT_PUBLIC_SITE_URL`.
-- [ ] Projeto **Supabase** criado e e-mail do administrador.
-- [ ] IDs do **GA4** e do **Meta Pixel**, e a verificação do **Search Console**.
-- [ ] **Razão social, CNPJ e e-mail para privacidade**, para a Política de Privacidade (`NEXT_PUBLIC_LEGAL_*`).
-- [ ] Revisão da Política de Privacidade pela assessoria jurídica.
-- [ ] Ferramenta de atendimento, agenda ou CRM a integrar, se houver (webhooks já prontos).
+- [ ] **Logotipo original** (SVG, PDF/AI ou PNG grande). O atual foi vetorizado a partir da imagem pública de 300 px.
+- [ ] **Fotos autorizadas**: fachada, recepção, interior, equipamentos e equipe. Existem fotos reais no Wellhub e no Google, mas em baixa resolução (até 639 px) e sem autorização de uso. As atuais são ilustrativas.
+- [ ] **Comentários de alunos** autorizados, ou chave da Places API para puxar os do Google.
+- [ ] **Domínio**, para `NEXT_PUBLIC_SITE_URL`.
+- [ ] Projeto **Supabase** próprio, se quiser o painel administrativo.
+- [ ] **Razão social, CNPJ e e-mail de privacidade** para a Política de Privacidade (`NEXT_PUBLIC_LEGAL_*`), com revisão jurídica.
+- [ ] IDs do GA4, Meta Pixel e Search Console, se forem usados.
 
-## Observações
+## Para publicar como site oficial
 
-- Nenhuma promoção, desconto ou condição comercial foi criada. Campanhas e cupons ficam vazios até a academia cadastrar.
-- O site não promete posicionamento no Google. As boas práticas de SEO estão implementadas, mas o resultado depende de outros fatores.
+Mude `demonstracao` para `false` em `src/config/academia.ts`. Isso libera a indexação e tira o aviso de demonstração do rodapé.
+
+## Imagens ilustrativas (Unsplash, uso comercial gratuito)
+
+| Arquivo em `public/academia/` | ID da foto |
+| --- | --- |
+| hero.webp | 1754475172820-6053bbed3b25 |
+| sobre.webp | 1709315969349-1a43dea3efdc |
+| musculacao.webp | 1434682772747-f16d3ea162c3 |
+| fisiculturismo.webp | 1770628086880-db5ab893c420 |
+| galeria-halteres.webp | 1576678927484-cc907957088c |
+| galeria-barras.webp | 1722925541321-f52d45b29c17 |
+| galeria-rack.webp | 1674834727206-4bc272bfd8da |
+| galeria-treino.webp | 1723117418183-2422c62a5a75 |

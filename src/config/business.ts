@@ -1,58 +1,72 @@
+import { academia } from "./academia";
+
 /**
- * Dados verificados da CT Físico.
- *
- * Fontes consultadas em 12/12/2026:
- * - Ficha do Google Maps "CT Físico" (endereço, CEP, telefone, horários, nota e
- *   quantidade de avaliações, coordenadas, Plus Code).
- * - Perfil oficial no Instagram @ct.fisico (modalidades listadas na bio).
- * - Logotipo público (cores preto, vermelho e branco).
- *
- * Tudo o que NÃO está aqui (preços, professores, depoimentos, estrutura
- * detalhada) fica em `src/content/defaults.ts` com `published: false` até a
- * academia confirmar. Veja PENDENCIAS.md.
+ * Atalhos usados pelos componentes. Não há dados aqui: tudo vem de
+ * `src/config/academia.ts`.
  */
 export const business = {
-  name: "CT Físico",
-  fullName: "CT Físico – Centro de Treinamento",
-  segment: "Academia e condicionamento físico",
-  phoneDisplay: "(14) 99772-2202",
-  phoneE164: "+5514997722202",
-  whatsappNumber: "5514997722202",
-  instagramUrl: "https://www.instagram.com/ct.fisico/",
-  instagramHandle: "@ct.fisico",
+  name: academia.nomeCurto,
+  fullName: academia.nome,
+  tagline: academia.assinatura,
+  otherNames: academia.outrosNomes,
+  segment: academia.segmento,
+  fileId: academia.identificador,
+  phoneDisplay: academia.telefone.exibicao,
+  phoneE164: academia.telefone.e164,
+  whatsappNumber: academia.whatsapp,
+  instagramUrl: academia.redes.instagram.url,
+  instagramHandle: academia.redes.instagram.usuario,
+  facebookUrl: academia.redes.facebook.url,
   address: {
-    street: "Avenida Maria Fernandes Cavalari, 2022",
-    neighborhood: "Jardim Morumbi",
-    city: "Marília",
-    state: "SP",
-    postalCode: "17526-431",
-    country: "BR",
+    street: academia.endereco.rua,
+    neighborhood: academia.endereco.bairro,
+    city: academia.endereco.cidade,
+    state: academia.endereco.uf,
+    postalCode: academia.endereco.cep,
+    country: academia.endereco.pais,
   },
-  geo: { lat: -22.2345383, lng: -49.9751165 },
-  plusCode: "Q28F+5X Marília - SP",
-  timezone: "America/Sao_Paulo",
+  geo: academia.coordenadas,
+  timezone: academia.fusoHorario,
   google: {
-    rating: 4.7,
-    reviewCount: 241,
-    checkedAt: "2026-12-12",
-    cid: "8394299311697129815",
+    rating: academia.avaliacoes.google.nota,
+    reviewCount: academia.avaliacoes.google.total,
+    checkedAt: academia.avaliacoes.google.consultadoEm,
+    cid: academia.avaliacoes.google.cid,
     /** Preencha com o Place ID (ChIJ...) para o link direto "Avaliar". */
     placeId: process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID ?? "",
   },
-} as const;
+};
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ctfisico.com.br").replace(/\/$/, "");
+/** "Marília – SP" */
+export const cityState = `${business.address.city} – ${business.address.state}`;
 
-export const fullAddress = `${business.address.street} – ${business.address.neighborhood}, ${business.address.city} – ${business.address.state}, ${business.address.postalCode}`;
+/**
+ * Endereço do site, nesta ordem: NEXT_PUBLIC_SITE_URL, domínio de produção da
+ * Vercel (automático no deploy) ou o servidor local.
+ */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+  "http://localhost:3000"
+).replace(/\/$/, "");
+
+export const fullAddress = `${business.address.street} – ${business.address.neighborhood}, ${cityState}, ${business.address.postalCode}`;
+
+const { lat, lng } = business.geo;
+const listing = `https://www.google.com/maps?cid=${business.google.cid}`;
 
 export const links = {
-  maps: `https://www.google.com/maps?cid=${business.google.cid}`,
-  directions: `https://www.google.com/maps/dir/?api=1&destination=${business.geo.lat},${business.geo.lng}`,
-  waze: `https://waze.com/ul?ll=${business.geo.lat},${business.geo.lng}&navigate=yes`,
-  mapEmbed: `https://www.google.com/maps?q=${business.geo.lat},${business.geo.lng}&z=17&output=embed`,
-  reviews: `https://www.google.com/maps?cid=${business.google.cid}`,
-  writeReview: business.google.placeId
-    ? `https://search.google.com/local/writereview?placeid=${business.google.placeId}`
-    : `https://www.google.com/maps?cid=${business.google.cid}`,
+  maps: academia.links.googleMaps,
+  directions: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
+  waze: `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`,
+  mapEmbed: `https://www.google.com/maps?q=${encodeURIComponent(academia.links.buscaMapa)}&z=17&output=embed`,
+  /** Ficha exata da academia no Google (avaliações). */
+  listing,
+  reviews: listing,
+  writeReview: business.google.placeId ? `https://search.google.com/local/writereview?placeid=${business.google.placeId}` : listing,
   tel: `tel:${business.phoneE164}`,
+  wellhub: academia.convenios.wellhubUrl,
+  buyOnline: academia.links.contratarOnline,
+  trialAgenda: academia.links.agendaExperimental,
 };

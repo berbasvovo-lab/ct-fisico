@@ -45,7 +45,7 @@ export function TextsForm({ initialTexts, initialRating }: { initialTexts: SiteT
         <Field id="heroImageAlt" label="Descrição da imagem">
           <input id="heroImageAlt" className={fieldClass} value={t.heroImageAlt} onChange={(e) => set("heroImageAlt", e.target.value)} />
         </Field>
-        <Field id="logoUrl" label="Logo oficial (link)" hint="Vazio = selo redesenhado a partir do Instagram. Envie o arquivo original (quadrado, de preferência SVG ou PNG transparente).">
+        <Field id="logoUrl" label="Logo oficial (link)" hint="Vazio = logotipo do arquivo src/config/academia.ts. Para trocar, use uma versão clara, em SVG ou PNG com fundo transparente.">
           <input id="logoUrl" className={fieldClass} value={t.logoUrl} onChange={(e) => set("logoUrl", e.target.value)} />
         </Field>
       </Card>
@@ -79,7 +79,7 @@ export function TextsForm({ initialTexts, initialRating }: { initialTexts: SiteT
               <input aria-label="Título do destaque" className={fieldClass} value={h.title} onChange={(e) => set("aboutHighlights", t.aboutHighlights.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} />
               <input aria-label="Texto do destaque" className={fieldClass} value={h.text} onChange={(e) => set("aboutHighlights", t.aboutHighlights.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))} />
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" className="size-5 accent-[#e50914]" checked={h.published} onChange={(e) => set("aboutHighlights", t.aboutHighlights.map((x, j) => (j === i ? { ...x, published: e.target.checked } : x)))} />
+                <input type="checkbox" className="size-5 accent-brand" checked={h.published} onChange={(e) => set("aboutHighlights", t.aboutHighlights.map((x, j) => (j === i ? { ...x, published: e.target.checked } : x)))} />
                 Publicado
               </label>
               <button type="button" aria-label="Remover destaque" onClick={() => set("aboutHighlights", t.aboutHighlights.filter((_, j) => j !== i))} className="inline-flex size-10 items-center justify-center text-[#ff8a8e]">
@@ -99,7 +99,7 @@ export function TextsForm({ initialTexts, initialRating }: { initialTexts: SiteT
         <div className="grid gap-2 sm:grid-cols-2">
           {t.amenities.map((a, i) => (
             <div key={i} className="flex items-center gap-2 border border-white/10 p-2">
-              <input type="checkbox" aria-label={`Publicar ${a.label}`} className="size-5 accent-[#e50914]" checked={a.published} onChange={(e) => set("amenities", t.amenities.map((x, j) => (j === i ? { ...x, published: e.target.checked } : x)))} />
+              <input type="checkbox" aria-label={`Publicar ${a.label}`} className="size-5 accent-brand" checked={a.published} onChange={(e) => set("amenities", t.amenities.map((x, j) => (j === i ? { ...x, published: e.target.checked } : x)))} />
               <input aria-label="Nome da comodidade" className={cn(fieldClass, "min-h-10")} value={a.label} onChange={(e) => set("amenities", t.amenities.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
               <button type="button" aria-label="Remover" onClick={() => set("amenities", t.amenities.filter((_, j) => j !== i))} className="inline-flex size-10 shrink-0 items-center justify-center text-[#ff8a8e]">
                 <Trash2 className="size-4" aria-hidden />
@@ -112,7 +112,7 @@ export function TextsForm({ initialTexts, initialRating }: { initialTexts: SiteT
         </button>
         <div className="grid gap-4 pt-2 sm:grid-cols-3">
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" className="size-5 accent-[#e50914]" checked={t.trialClassOffered} onChange={(e) => set("trialClassOffered", e.target.checked)} />
+            <input type="checkbox" className="size-5 accent-brand" checked={t.trialClassOffered} onChange={(e) => set("trialClassOffered", e.target.checked)} />
             Oferece aula experimental
           </label>
           <Field id="wellhub" label="Aceita Wellhub (Gympass)">

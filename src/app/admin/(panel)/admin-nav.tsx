@@ -37,7 +37,7 @@ export function AdminNav({ groups }: { groups: Group[] }) {
                       aria-current={active ? "page" : undefined}
                       className={cn(
                         "block border-l-2 px-3 py-2 text-sm transition-colors",
-                        active ? "border-red bg-white/5 text-white" : "border-transparent text-white/75 hover:bg-white/5 hover:text-white",
+                        active ? "border-brand bg-white/5 text-white" : "border-transparent text-white/75 hover:bg-white/5 hover:text-white",
                       )}
                     >
                       {i.label}

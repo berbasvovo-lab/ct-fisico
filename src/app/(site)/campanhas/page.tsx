@@ -7,11 +7,12 @@ import { WaLink } from "@/components/site/wa-link";
 import { WhatsappIcon, btn } from "@/components/site/ui-bits";
 import { waMessages } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
+import { business, cityState } from "@/config/business";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Campanhas e promoções",
-  description: "Campanhas e condições especiais da academia CT Físico em Marília – SP.",
+  description: `Campanhas e condições especiais da ${business.name} em ${cityState}.`,
   alternates: { canonical: "/campanhas" },
 };
 
@@ -19,7 +20,7 @@ export default async function CampaignsPage() {
   const { campaigns } = await getContent();
   return (
     <>
-      <PageHero title="Campanhas" intro="Condições especiais divulgadas pela CT Físico." crumbs={[{ label: "Campanhas" }]} />
+      <PageHero title="Campanhas" intro={`Condições especiais divulgadas pela ${business.name}.`} crumbs={[{ label: "Campanhas" }]} />
       <section className="bg-ink py-16 md:py-24">
         <div className="container-site">
           {campaigns.length ? (

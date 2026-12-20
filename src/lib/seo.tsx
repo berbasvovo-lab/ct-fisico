@@ -1,7 +1,11 @@
 import { business, links, siteUrl } from "@/config/business";
+import { academia } from "@/config/academia";
+import { periodsOf } from "@/lib/hours";
 import type { SiteContent } from "@/lib/content/types";
 
 const DAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+const absolute = (path: string) => new URL(path, siteUrl).toString();
 
 /** Schema.org ExerciseGym (SEO local / Google Maps). */
 export function gymJsonLd(content: SiteContent) {
@@ -10,11 +14,12 @@ export function gymJsonLd(content: SiteContent) {
     "@type": "ExerciseGym",
     "@id": `${siteUrl}/#gym`,
     name: business.fullName,
-    alternateName: business.name,
+    alternateName: business.otherNames,
+    description: academia.seo.descricao,
     url: siteUrl,
     telephone: business.phoneE164,
-    image: content.texts.heroImageUrl,
-    ...(content.texts.logoUrl ? { logo: content.texts.logoUrl } : {}),
+    image: absolute(content.texts.heroImageUrl),
+    logo: absolute(content.texts.logoUrl || academia.logo.icone),
     address: {
       "@type": "PostalAddress",
       streetAddress: business.address.street,
@@ -25,12 +30,13 @@ export function gymJsonLd(content: SiteContent) {
     },
     geo: { "@type": "GeoCoordinates", latitude: business.geo.lat, longitude: business.geo.lng },
     hasMap: links.maps,
-    areaServed: { "@type": "City", name: "Marília" },
-    sameAs: [business.instagramUrl, links.maps],
+    areaServed: { "@type": "City", name: business.address.city },
+    sameAs: [business.instagramUrl, business.facebookUrl, links.listing, ...(academia.convenios.wellhub ? [links.wellhub] : [])].filter(Boolean),
+    amenityFeature: content.texts.amenities.map((a) => ({ "@type": "LocationFeatureSpecification", name: a.label, value: true })),
     openingHoursSpecification: [
-      ...content.hours
-        .filter((h) => !h.closed)
-        .map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: `https://schema.org/${DAY[h.weekday]}`, opens: h.opens, closes: h.closes })),
+      ...content.hours.flatMap((h) =>
+        periodsOf(h).map((p) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: `https://schema.org/${DAY[h.weekday]}`, opens: p.opens, closes: p.closes })),
+      ),
       ...content.specialHours.map((s) => ({
         "@type": "OpeningHoursSpecification",
         validFrom: s.date,

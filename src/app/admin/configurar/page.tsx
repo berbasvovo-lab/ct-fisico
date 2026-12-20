@@ -17,7 +17,7 @@ export default function ConfigurePage() {
           O painel administrativo usa o Supabase para login e para guardar planos, horários, fotos e solicitações. Enquanto ele não está configurado, o site público funciona
           com o conteúdo padrão e os formulários enviam tudo pelo WhatsApp.
         </p>
-        <ol className="mt-10 list-decimal space-y-4 pl-6 text-white/90 marker:text-red">
+        <ol className="mt-10 list-decimal space-y-4 pl-6 text-white/90 marker:text-brand">
           <li>Crie um projeto gratuito em supabase.com.</li>
           <li>
             No SQL Editor, execute o arquivo <code className="bg-coal px-1.5 py-0.5">supabase/migrations/0001_init.sql</code>.

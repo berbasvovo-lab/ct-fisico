@@ -3,6 +3,7 @@ import { Hero } from "@/components/site/hero";
 import { About } from "@/components/site/about";
 import { Modalities } from "@/components/site/modalities";
 import { Plans } from "@/components/site/plans";
+import { Wellhub } from "@/components/site/wellhub";
 import { Quiz } from "@/components/site/quiz";
 import { ModalityMarquee } from "@/components/site/marquee";
 import { TrialSection } from "@/components/site/trial-form";
@@ -29,6 +30,7 @@ export default async function HomePage() {
       <Modalities modalities={content.modalities} />
       <Quiz modalities={content.modalities} />
       <Plans plans={content.plans} />
+      <Wellhub accepted={texts.acceptsWellhub} />
       <TrialSection modalities={content.modalities} hours={content.hours} specialHours={content.specialHours} trialClassOffered={texts.trialClassOffered} />
       <Teachers teachers={content.teachers} />
       <Reviews rating={content.rating} reviews={content.reviews} />

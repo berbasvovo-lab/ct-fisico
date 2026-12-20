@@ -1,4 +1,4 @@
--- CT Físico — esquema inicial
+-- Site de academia — esquema inicial
 -- Execute no SQL Editor do Supabase (ou `supabase db push`).
 
 create extension if not exists pgcrypto;
@@ -79,7 +79,7 @@ create table if not exists public.teachers (
 
 create table if not exists public.gallery_items (
   id uuid primary key default gen_random_uuid(),
-  category text not null check (category in ('fachada','recepcao','musculacao','equipamentos','cardio','funcional','vestiarios','estacionamento','ambiente')),
+  category text not null check (category in ('fachada','recepcao','musculacao','equipamentos','cardio','vestiarios','estacionamento','ambiente')),
   type text not null default 'image' check (type in ('image','video','tour360')),
   url text not null,
   poster_url text not null default '',
@@ -111,6 +111,8 @@ create table if not exists public.opening_hours (
   weekday int primary key check (weekday between 0 and 6),
   opens time not null default '00:00',
   closes time not null default '00:00',
+  opens2 time, -- segundo período do dia (opcional)
+  closes2 time,
   closed boolean not null default false
 );
 

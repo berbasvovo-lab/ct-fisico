@@ -1,23 +1,27 @@
-import { Img as Image } from "./img";
-import { LogoBadge } from "./logo-badge";
+import Image from "next/image";
+import { academia } from "@/config/academia";
+import { business } from "@/config/business";
 import { cn } from "@/lib/utils";
 
 /**
- * Logo do site: selo oficial (redesenhado em vetor a partir do Instagram
- * @ct.fisico) ao lado do nome. Se um arquivo oficial for enviado pelo painel
- * (Textos → Logo oficial), ele é usado no lugar do selo.
+ * Logotipo da academia (`academia.logo`) com a assinatura embaixo. Se um
+ * arquivo for informado no painel (Textos → Logo oficial), ele é usado no lugar.
  */
 export function Logo({ logoUrl, className }: { logoUrl?: string; className?: string }) {
+  const { claro, largura, altura } = academia.logo;
   return (
-    <span className={cn("inline-flex items-center gap-3 leading-none", className)} aria-label="CT Físico – Centro de Treinamento">
-      {logoUrl ? (
-        <Image src={logoUrl} alt="" width={48} height={48} className="size-12 rounded-full object-contain" priority />
-      ) : (
-        <LogoBadge title={null} className="size-12" />
-      )}
-      <span aria-hidden className="flex flex-col">
-        <span className="display text-[22px] text-white">CT Físico</span>
-        <span className="sub mt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-mute">Centro de Treinamento</span>
+    <span role="img" aria-label={`${business.name} – ${business.tagline}`} className={cn("inline-flex flex-col leading-none", className)}>
+      <Image
+        src={logoUrl || claro}
+        alt=""
+        width={largura}
+        height={altura}
+        unoptimized
+        priority
+        className="h-7 w-auto object-contain object-left md:h-8"
+      />
+      <span aria-hidden className="sub mt-1.5 whitespace-nowrap text-[8.5px] font-medium uppercase tracking-[0.06em] text-white md:text-[9.5px]">
+        {business.tagline}
       </span>
     </span>
   );

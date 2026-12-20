@@ -19,7 +19,7 @@ export function MobileBar() {
         <MapPin className="size-6" aria-hidden />
         Como chegar
       </TrackedLink>
-      <TrackedLink href="/#agendar" label="barra-agendar" className={`${item} bg-red-strong text-white`}>
+      <TrackedLink href="/#agendar" label="barra-agendar" className={`${item} bg-brand-strong text-on-brand`}>
         <CalendarCheck className="size-6" aria-hidden />
         Agendar
       </TrackedLink>

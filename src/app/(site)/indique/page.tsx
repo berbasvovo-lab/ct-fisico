@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/site/page-hero";
 import { LeadForm } from "@/components/site/lead-form";
 import { ShareReferral } from "@/components/site/share-referral";
+import { business, cityState } from "@/config/business";
 
 export const metadata: Metadata = {
   title: "Indique um amigo",
-  description: "Indique a CT Físico para um amigo treinar com você em Marília – SP.",
+  description: `Indique a ${business.name} para um amigo treinar com você em ${cityState}.`,
   alternates: { canonical: "/indique" },
 };
 
@@ -14,7 +15,7 @@ export default function ReferralPage() {
     <>
       <PageHero
         title="Indique um amigo"
-        intro="Treinar acompanhado é mais fácil. Compartilhe a CT Físico com quem você quer ver na academia."
+        intro={`Treinar acompanhado é mais fácil. Compartilhe a ${business.name} com quem você quer ver na academia.`}
         crumbs={[{ label: "Indique um amigo" }]}
       />
       <section className="bg-ink py-16 md:py-24">

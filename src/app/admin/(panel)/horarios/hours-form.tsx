@@ -8,7 +8,7 @@ import { fieldClass } from "@/components/site/form-fields";
 import { adminBtn } from "../ui";
 import { cn } from "@/lib/utils";
 
-type H = { weekday: number; opens: string; closes: string; closed: boolean };
+type H = { weekday: number; opens: string; closes: string; opens2: string | null; closes2: string | null; closed: boolean };
 
 export function HoursForm({ initial }: { initial: H[] }) {
   const [hours, setHours] = useState(initial);
@@ -26,7 +26,7 @@ export function HoursForm({ initial }: { initial: H[] }) {
           else toast.error(r.error);
         });
       }}
-      className="max-w-2xl"
+      className="max-w-3xl"
     >
       <div className="divide-y divide-white/10 border border-white/10">
         {order.map((wd) => {
@@ -39,7 +39,7 @@ export function HoursForm({ initial }: { initial: H[] }) {
                 {WEEKDAYS[wd]}
               </span>
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" className="size-5 accent-[#e50914]" checked={h.closed} onChange={(e) => upd(i, { closed: e.target.checked })} />
+                <input type="checkbox" className="size-5 accent-brand" checked={h.closed} onChange={(e) => upd(i, { closed: e.target.checked })} />
                 Fechado
               </label>
               <label className="flex items-center gap-2 text-sm">
@@ -49,6 +49,14 @@ export function HoursForm({ initial }: { initial: H[] }) {
               <label className="flex items-center gap-2 text-sm">
                 <span className="w-12 text-mute">Fecha</span>
                 <input type="time" disabled={h.closed} value={h.closes} onChange={(e) => upd(i, { closes: e.target.value })} className={cn(fieldClass, "min-h-10")} />
+              </label>
+              <label className="flex items-center gap-2 text-sm sm:col-start-3">
+                <span className="w-12 text-mute">Reabre</span>
+                <input type="time" disabled={h.closed} value={h.opens2 ?? ""} onChange={(e) => upd(i, { opens2: e.target.value || null })} className={cn(fieldClass, "min-h-10")} />
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <span className="w-12 text-mute">Fecha</span>
+                <input type="time" disabled={h.closed} value={h.closes2 ?? ""} onChange={(e) => upd(i, { closes2: e.target.value || null })} className={cn(fieldClass, "min-h-10")} />
               </label>
             </fieldset>
           );

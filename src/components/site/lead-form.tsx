@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CircleCheck } from "lucide-react";
+import { business } from "@/config/business";
 import { leadSchema, fieldErrors } from "@/lib/schemas";
 import { formatPhone, waLink } from "@/lib/whatsapp";
 import { getAttribution, track } from "@/lib/analytics-client";
@@ -23,10 +24,10 @@ interface Props {
 
 /** Mensagem de WhatsApp oferecida após o envio, conforme o tipo de formulário. */
 function buildMessage(kind: Kind, d: { interest: string; message: string; referredBy: string; coupon: string; campaignTitle: string }) {
-  const intro = "Olá! Conheci a CT Físico pelo site e deixei meu contato.";
+  const intro = `Olá! Conheci a ${business.fullName} pelo site e deixei meu contato.`;
   const extra = d.message ? ` ${d.message}` : "";
-  if (kind === "referral") return `Olá! Fui indicado(a) para a CT Físico${d.referredBy ? ` por ${d.referredBy}` : ""} e gostaria de mais informações.${extra}`;
-  if (kind === "campaign") return `Olá! Vi a campanha "${d.campaignTitle}" no site da CT Físico.${d.coupon ? ` Cupom: ${d.coupon}.` : ""} Gostaria de mais informações.${extra}`;
+  if (kind === "referral") return `Olá! Fui indicado(a) para a ${business.name}${d.referredBy ? ` por ${d.referredBy}` : ""} e gostaria de mais informações.${extra}`;
+  if (kind === "campaign") return `Olá! Vi a campanha "${d.campaignTitle}" no site da ${business.name}.${d.coupon ? ` Cupom: ${d.coupon}.` : ""} Gostaria de mais informações.${extra}`;
   return `${intro}${d.interest ? ` Tenho interesse em ${d.interest}.` : ""}${extra}`;
 }
 
@@ -87,7 +88,7 @@ export function LeadForm({ kind, interests = [], campaignSlug = "", campaignTitl
         <p className="display mt-4 text-4xl text-white">{stored ? "Recebemos seus dados" : "Falta só um passo"}</p>
         <p className="mt-3 text-mute">
           {stored
-            ? "A equipe da CT Físico vai entrar em contato. Se preferir, fale agora pelo WhatsApp."
+            ? `A equipe da ${business.name} vai entrar em contato. Se preferir, fale agora pelo WhatsApp.`
             : "Para garantir o atendimento, envie sua mensagem pelo WhatsApp."}
           {couponValid === false ? " O cupom informado não é válido ou expirou." : ""}
         </p>
@@ -149,7 +150,7 @@ export function LeadForm({ kind, interests = [], campaignSlug = "", campaignTitl
       </Field>
       <div className="sm:col-span-2">
         <ConsentCheck id={id("consent")} checked={form.consent} onChange={(v) => set("consent", v)} error={errors.consent}>
-          Autorizo a CT Físico a entrar em contato comigo e a guardar estes dados para isso, conforme a{" "}
+          Autorizo a {business.name} a entrar em contato comigo e a guardar estes dados para isso, conforme a{" "}
           <Link href="/politica-de-privacidade" className="text-white underline underline-offset-2">
             Política de Privacidade
           </Link>

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { requireAdmin } from "@/lib/admin/auth";
+import { business } from "@/config/business";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +44,7 @@ export async function GET(req: NextRequest) {
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="ct-fisico-${tipo}-${date}.csv"`,
+      "Content-Disposition": `attachment; filename="${business.fileId}-${tipo}-${date}.csv"`,
       "Cache-Control": "no-store",
     },
   });

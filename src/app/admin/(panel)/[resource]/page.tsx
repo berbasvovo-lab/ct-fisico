@@ -27,7 +27,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ resou
   return (
     <>
       <PageTitle title={def.title} description={def.description} />
-      {error ? <p className="mb-6 border-l-4 border-red bg-coal p-4 text-sm">Erro ao carregar: {error.message}</p> : null}
+      {error ? <p className="mb-6 border-l-4 border-brand bg-coal p-4 text-sm">Erro ao carregar: {error.message}</p> : null}
       <ResourceManager resource={def.slug} rows={rows} />
     </>
   );

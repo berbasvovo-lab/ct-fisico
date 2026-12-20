@@ -5,7 +5,7 @@ import { DrawLine, Reveal } from "./motion";
 /** Estilos de botão da marca (sem depender do Button do shadcn para <a>). */
 export const btn = {
   base: "group/btn inline-flex min-h-12 items-center justify-center gap-2 px-6 sub text-[15px] font-semibold uppercase tracking-wide transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50",
-  primary: "bg-red-strong text-white hover:bg-red",
+  primary: "bg-brand-strong text-on-brand hover:bg-brand",
   ghost: "border border-white/25 text-white hover:border-white hover:bg-white hover:text-ink",
   dark: "bg-ink text-white hover:bg-steel",
   light: "bg-white text-ink hover:bg-mute",
@@ -26,7 +26,7 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className={cn("mb-10 md:mb-14", align === "center" && "mx-auto text-center", className)}>
-      <DrawLine className={cn("mb-5 h-1 w-14 bg-red", align === "center" && "mx-auto")} />
+      <DrawLine className={cn("mb-5 h-1 w-14 bg-brand", align === "center" && "mx-auto")} />
       <h2 id={id} className="display text-[clamp(2.75rem,7vw,5.5rem)] text-white">
         {title}
       </h2>

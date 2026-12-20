@@ -77,7 +77,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       />
 
       {empty ? (
-        <Card className="mb-8 border-l-4 border-l-red">
+        <Card className="mb-8 border-l-4 border-l-brand">
           <p className="font-semibold">Banco de dados vazio</p>
           <p className="mt-1 text-sm text-mute">
             Importe o conteúdo inicial (modalidades, planos ocultos, horários, perguntas e galeria) para começar a editar. Nada é publicado sem a sua aprovação.
@@ -91,7 +91,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {(pendingRes.count ?? 0) > 0 || (newLeadsRes.count ?? 0) > 0 ? (
         <div className="mb-8 flex flex-wrap gap-3">
           {(pendingRes.count ?? 0) > 0 ? (
-            <Link href="/admin/solicitacoes?status=pendente" className="border border-red bg-red/10 px-4 py-3 text-sm">
+            <Link href="/admin/solicitacoes?status=pendente" className="border border-brand bg-brand/10 px-4 py-3 text-sm">
               {pendingRes.count} visita(s)/aula(s) aguardando confirmação →
             </Link>
           ) : null}
@@ -144,7 +144,7 @@ function Ranking({ title, rows, empty }: { title: string; rows: [string, number]
                 <span className="tabular-nums text-mute">{v}</span>
               </div>
               <div className="mt-1 h-1.5 bg-white/10">
-                <div className="h-full bg-red" style={{ width: `${(v / max) * 100}%` }} />
+                <div className="h-full bg-brand" style={{ width: `${(v / max) * 100}%` }} />
               </div>
             </li>
           ))}

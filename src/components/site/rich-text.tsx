@@ -11,7 +11,7 @@ export function RichText({ text }: { text: string }) {
         const lines = b.split("\n");
         if (lines.every((l) => l.startsWith("- "))) {
           return (
-            <ul key={i} className="list-disc space-y-1 pl-6 marker:text-red">
+            <ul key={i} className="list-disc space-y-1 pl-6 marker:text-brand">
               {lines.map((l) => (
                 <li key={l}>{l.slice(2)}</li>
               ))}

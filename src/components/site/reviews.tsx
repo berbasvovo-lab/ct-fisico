@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import type { Review, SiteContent } from "@/lib/content/types";
+import { academia } from "@/config/academia";
 import { links } from "@/config/business";
 import { Stars, btn } from "./ui-bits";
 import { TrackedLink } from "./wa-link";
@@ -14,6 +15,7 @@ export function Reviews({ rating, reviews }: { rating: SiteContent["rating"]; re
     const el = track.current;
     if (el) el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
   };
+  const { wellhub } = academia.avaliacoes;
   const checked = new Date(`${rating.checkedAt}T12:00:00Z`).toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
 
   return (
@@ -33,6 +35,20 @@ export function Reviews({ rating, reviews }: { rating: SiteContent["rating"]; re
               <p className="text-sm text-mute">Consultado em {checked}</p>
             </div>
           </div>
+          {wellhub ? (
+            <a
+              href={links.wellhub}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 flex w-fit items-center gap-4 border border-white/10 bg-coal px-5 py-4 text-white transition-colors hover:border-white/40"
+            >
+              <span className="display text-4xl leading-none">{wellhub.nota.toLocaleString("pt-BR")}</span>
+              <span className="text-sm">
+                <Stars value={wellhub.nota} className="text-base" />
+                <span className="mt-0.5 block">{wellhub.total} avaliações no Wellhub</span>
+              </span>
+            </a>
+          ) : null}
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <TrackedLink href={links.reviews} target="_blank" rel="noopener noreferrer" label="ver-avaliacoes" className={cn(btn.base, btn.light)}>
               Ver avaliações no Google <ExternalLink className="size-4" aria-hidden />
@@ -63,20 +79,20 @@ export function Reviews({ rating, reviews }: { rating: SiteContent["rating"]; re
             </ul>
             {reviews.length > 1 ? (
               <div className="mt-4 flex gap-2">
-                <button type="button" onClick={() => scroll(-1)} className="grid size-12 place-items-center border border-white/20 text-white hover:border-red hover:bg-red-strong" aria-label="Avaliação anterior">
+                <button type="button" onClick={() => scroll(-1)} className="grid size-12 place-items-center border border-white/20 text-white hover:border-brand hover:bg-brand-strong hover:text-on-brand" aria-label="Avaliação anterior">
                   <ChevronLeft className="size-6" aria-hidden />
                 </button>
-                <button type="button" onClick={() => scroll(1)} className="grid size-12 place-items-center border border-white/20 text-white hover:border-red hover:bg-red-strong" aria-label="Próxima avaliação">
+                <button type="button" onClick={() => scroll(1)} className="grid size-12 place-items-center border border-white/20 text-white hover:border-brand hover:bg-brand-strong hover:text-on-brand" aria-label="Próxima avaliação">
                   <ChevronRight className="size-6" aria-hidden />
                 </button>
               </div>
             ) : null}
           </div>
         ) : (
-          <div className="flex flex-col justify-center border-l-4 border-red pl-6 md:pl-10">
+          <div className="flex flex-col justify-center border-l-4 border-brand pl-6 md:pl-10">
             <p className="display text-3xl text-white md:text-4xl">Leia o que os alunos dizem, direto no Google.</p>
             <p className="mt-4 max-w-lg text-mute">
-              Os comentários aparecem aqui assim que forem autorizados pelos autores ou conectados pela integração oficial do Google.
+              Os comentários ficam na ficha da academia no Google Maps, com o nome de quem avaliou.
             </p>
           </div>
         )}

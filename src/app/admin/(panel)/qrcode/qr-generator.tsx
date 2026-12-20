@@ -6,6 +6,7 @@ import { Download } from "lucide-react";
 import { Field, fieldClass } from "@/components/site/form-fields";
 import { adminBtn, Card } from "../ui";
 import { cn } from "@/lib/utils";
+import { business } from "@/config/business";
 
 const TARGETS = [
   { value: "/", label: "Página inicial" },
@@ -39,13 +40,13 @@ export function QrGenerator({ siteUrl }: { siteUrl: string }) {
     const data = await QRCode.toDataURL(url, { width: 1200, margin: 2, errorCorrectionLevel: "M" });
     const a = document.createElement("a");
     a.href = data;
-    a.download = `qrcode-ct-fisico-${place || "site"}.png`;
+    a.download = `qrcode-${business.fileId}-${place || "site"}.png`;
     a.click();
   };
   const downloadSvg = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-    a.download = `qrcode-ct-fisico-${place || "site"}.svg`;
+    a.download = `qrcode-${business.fileId}-${place || "site"}.svg`;
     a.click();
     URL.revokeObjectURL(a.href);
   };

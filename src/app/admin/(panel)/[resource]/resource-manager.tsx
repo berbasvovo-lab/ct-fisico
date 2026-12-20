@@ -144,7 +144,7 @@ function RowForm({ resource, row, onDone, onCancel }: { resource: string; row: R
         <FieldInput key={f.name} field={f} value={values[f.name]} onChange={(v) => set(f.name, v)} error={error?.field === f.name ? error.message : undefined} />
       ))}
       {error && !error.field ? (
-        <p role="alert" className="border-l-4 border-red bg-coal p-4 text-sm">
+        <p role="alert" className="border-l-4 border-brand bg-coal p-4 text-sm">
           {error.message}
         </p>
       ) : null}
@@ -167,7 +167,7 @@ function FieldInput({ field: f, value, onChange, error }: { field: FieldDef; val
   if (f.type === "boolean") {
     return (
       <label htmlFor={id} className="flex cursor-pointer items-start gap-3">
-        <input id={id} type="checkbox" checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 size-5 accent-[#e50914]" />
+        <input id={id} type="checkbox" checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 size-5 accent-brand" />
         <span>
           <span className="font-medium">{f.label}</span>
           {f.hint ? <span className="block text-sm text-mute">{f.hint}</span> : null}

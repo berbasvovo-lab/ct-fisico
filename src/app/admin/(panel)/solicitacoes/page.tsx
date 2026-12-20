@@ -5,6 +5,7 @@ import { formatPhone } from "@/lib/whatsapp";
 import { PageTitle, Empty, Filters, adminBtn } from "../ui";
 import { StatusSelect, ContactButtons } from "../records";
 import { cn } from "@/lib/utils";
+import { business } from "@/config/business";
 
 export const metadata: Metadata = { title: "Visitas e aulas" };
 
@@ -70,7 +71,7 @@ export default async function TrialsPage({ searchParams }: { searchParams: Promi
                       kind="trial"
                       id={r.id}
                       phone={r.phone}
-                      message={`Olá, ${r.name.split(" ")[0]}! Aqui é da CT Físico. Recebemos seu pedido de ${r.modality.toLowerCase()} para ${new Date(`${r.preferred_date}T12:00:00`).toLocaleDateString("pt-BR")} às ${r.preferred_time.slice(0, 5)}.`}
+                      message={`Olá, ${r.name.split(" ")[0]}! Aqui é da ${business.name}. Recebemos seu pedido de ${r.modality.toLowerCase()} para ${new Date(`${r.preferred_date}T12:00:00`).toLocaleDateString("pt-BR")} às ${r.preferred_time.slice(0, 5)}.`}
                     />
                   </td>
                 </tr>

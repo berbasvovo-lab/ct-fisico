@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { RESOURCES } from "@/lib/admin/resources";
 import { signOut } from "../login/actions";
 import { AdminNav } from "./admin-nav";
+import { business } from "@/config/business";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +42,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       <aside className="border-b border-white/10 bg-coal lg:sticky lg:top-0 lg:h-svh lg:overflow-y-auto lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between gap-3 px-5 py-5">
           <Link href="/admin" className="display text-2xl">
-            CT Físico <span className="text-red">·</span> Painel
+            {business.name} <span className="text-brand">·</span> Painel
           </Link>
         </div>
         <AdminNav groups={groups} />

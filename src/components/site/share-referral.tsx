@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useClientValue } from "@/lib/use-client-value";
 import { Copy, Check } from "lucide-react";
 import { toast } from "sonner";
+import { business } from "@/config/business";
 import { track } from "@/lib/analytics-client";
 import { Field, fieldClass } from "./form-fields";
 import { WhatsappIcon, btn } from "./ui-bits";
@@ -15,7 +16,7 @@ export function ShareReferral() {
   const [copied, setCopied] = useState(false);
   const origin = useClientValue(() => location.origin, "");
   const url = `${origin}/indique?utm_source=indicacao&utm_medium=referral`;
-  const text = `Bora treinar comigo na CT Físico, em Marília? Deixa seu contato aqui${name.trim() ? ` e diz que foi indicação de ${name.trim()}` : ""}: ${url}`;
+  const text = `Bora treinar comigo na ${business.name}, em ${business.address.city}? Deixa seu contato aqui${name.trim() ? ` e diz que foi indicação de ${name.trim()}` : ""}: ${url}`;
 
   return (
     <div className="space-y-4">

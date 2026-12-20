@@ -1,8 +1,10 @@
-import { Check, Minus } from "lucide-react";
+import { Check, ExternalLink, Minus } from "lucide-react";
 import type { Plan } from "@/lib/content/types";
+import { academia } from "@/config/academia";
+import { links } from "@/config/business";
 import { waMessages } from "@/lib/whatsapp";
 import { SectionHeading, WhatsappIcon, btn } from "./ui-bits";
-import { WaLink } from "./wa-link";
+import { TrackedLink, WaLink } from "./wa-link";
 import { cn } from "@/lib/utils";
 
 const brl = (cents: number) => (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -36,10 +38,10 @@ function PlansConsult() {
           {periods.map((p) => (
             <li key={p}>
               <WaLink
-                message={waMessages.plan(p)}
+                message={`${waMessages.plans} Período: ${p}.`}
                 label={`plano-${p.toLowerCase()}`}
                 event="plan_interest"
-                className="flex min-h-14 items-center justify-center border border-white/15 px-3 sub text-lg font-medium uppercase text-white transition-colors hover:border-red hover:bg-red-strong"
+                className="flex min-h-14 items-center justify-center border border-white/15 px-3 sub text-lg font-medium uppercase text-white transition-colors hover:border-brand hover:bg-brand-strong hover:text-on-brand"
               >
                 {p}
               </WaLink>
@@ -62,8 +64,8 @@ function PlanCards({ plans }: { plans: Plan[] }) {
       <SectionHeading id="planos-title" title="Planos e matrículas" intro="Escolha o plano e fale com a recepção para concluir a matrícula." />
       <ul className={cn("grid gap-4", plans.length >= 4 ? "md:grid-cols-2 xl:grid-cols-4" : plans.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
         {plans.map((p) => (
-          <li key={p.id} className={cn("flex flex-col border bg-coal p-7", p.highlight ? "border-red" : "border-white/10")}>
-            {p.highlight ? <span className="sub mb-4 self-start bg-red-strong px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white">Mais escolhido</span> : null}
+          <li key={p.id} className={cn("flex flex-col border bg-coal p-7", p.highlight ? "border-brand" : "border-white/10")}>
+            {p.highlight ? <span className="sub mb-4 self-start bg-brand-strong px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-on-brand">Destaque</span> : null}
             <h3 className="display text-4xl text-white">{p.name}</h3>
             <p className="mt-1 text-mute">{p.durationLabel}</p>
             <p className="mt-6">
@@ -80,7 +82,7 @@ function PlanCards({ plans }: { plans: Plan[] }) {
               <ul className="mt-6 space-y-2 text-[15px] text-white/90">
                 {p.benefits.map((b) => (
                   <li key={b} className="flex gap-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-red" aria-hidden /> {b}
+                    <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden /> {b}
                   </li>
                 ))}
               </ul>
@@ -113,7 +115,21 @@ function PlanCards({ plans }: { plans: Plan[] }) {
         ))}
       </ul>
 
-      {plans.length >= 2 && allBenefits.length ? (
+      <div className="mt-8 flex flex-col gap-6 border-t border-white/10 pt-8 lg:flex-row lg:items-center lg:justify-between">
+        <p className="max-w-xl text-sm text-mute">{academia.planosObservacao}</p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <WaLink message={waMessages.plans} label="planos-consultar" event="plan_interest" className={cn(btn.base, btn.primary)}>
+            <WhatsappIcon className="size-5" /> Consultar pelo WhatsApp
+          </WaLink>
+          {links.buyOnline ? (
+            <TrackedLink href={links.buyOnline} target="_blank" rel="noopener noreferrer" label="planos-contratar" event="plan_interest" className={cn(btn.base, btn.ghost)}>
+              Contratar online <ExternalLink className="size-4" aria-hidden />
+            </TrackedLink>
+          ) : null}
+        </div>
+      </div>
+
+      {plans.length >= 3 && allBenefits.length ? (
         <div className="mt-14 overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-left text-sm">
             <caption className="sub mb-4 text-left text-lg font-semibold uppercase text-white">Compare os planos</caption>
@@ -150,7 +166,7 @@ function PlanCards({ plans }: { plans: Plan[] }) {
                   {plans.map((p) => (
                     <td key={p.id} className="px-4 py-3">
                       {p.benefits.includes(b) ? (
-                        <Check className="size-4 text-red" aria-label="Incluído" />
+                        <Check className="size-4 text-brand" aria-label="Incluído" />
                       ) : (
                         <Minus className="size-4 text-white/30" aria-label="Não incluído" />
                       )}

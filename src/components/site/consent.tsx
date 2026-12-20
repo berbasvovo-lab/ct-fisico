@@ -19,7 +19,7 @@ function subscribeConsent(cb: () => void) {
   window.addEventListener(CONSENT_EVENT, cb);
   return () => window.removeEventListener(CONSENT_EVENT, cb);
 }
-const consentCookie = () => document.cookie.split("; ").find((c) => c.startsWith("ctf_consent=")) ?? "";
+const consentCookie = () => document.cookie.split("; ").find((c) => c.startsWith("site_consent=")) ?? "";
 
 export function ConsentManager() {
   // null = ainda no servidor/hidratação; "" = sem escolha salva.
@@ -36,8 +36,8 @@ export function ConsentManager() {
       setReopened(true);
       setCustomize(true);
     };
-    window.addEventListener("ctf:open-consent", reopen);
-    return () => window.removeEventListener("ctf:open-consent", reopen);
+    window.addEventListener("site:open-consent", reopen);
+    return () => window.removeEventListener("site:open-consent", reopen);
   }, []);
 
   // Página vista (painel próprio + GA4) a cada navegação, só com consentimento.
@@ -82,15 +82,15 @@ gtag('js',new Date());gtag('config','${GA_ID}',{send_page_view:false,anonymize_i
             <fieldset className="mt-4 space-y-3">
               <legend className="sr-only">Categorias de cookies</legend>
               <label className="flex items-start gap-3 text-sm text-white/90">
-                <input type="checkbox" checked disabled className="mt-0.5 size-5 accent-[#e50914]" />
+                <input type="checkbox" checked disabled className="mt-0.5 size-5 accent-brand" />
                 <span><strong className="text-white">Essenciais</strong> — necessários para o funcionamento. Sempre ativos.</span>
               </label>
               <label className="flex items-start gap-3 text-sm text-white/90">
-                <input type="checkbox" checked={draft.analytics} onChange={(e) => setDraft((d) => ({ ...d, analytics: e.target.checked }))} className="mt-0.5 size-5 accent-[#e50914]" />
+                <input type="checkbox" checked={draft.analytics} onChange={(e) => setDraft((d) => ({ ...d, analytics: e.target.checked }))} className="mt-0.5 size-5 accent-brand" />
                 <span><strong className="text-white">Estatísticas</strong> — contagem anônima de visitas e cliques (painel da academia e Google Analytics).</span>
               </label>
               <label className="flex items-start gap-3 text-sm text-white/90">
-                <input type="checkbox" checked={draft.marketing} onChange={(e) => setDraft((d) => ({ ...d, marketing: e.target.checked }))} className="mt-0.5 size-5 accent-[#e50914]" />
+                <input type="checkbox" checked={draft.marketing} onChange={(e) => setDraft((d) => ({ ...d, marketing: e.target.checked }))} className="mt-0.5 size-5 accent-brand" />
                 <span><strong className="text-white">Marketing</strong> — mede resultados de anúncios (Meta Pixel, Google Ads).</span>
               </label>
             </fieldset>
@@ -122,7 +122,7 @@ gtag('js',new Date());gtag('config','${GA_ID}',{send_page_view:false,anonymize_i
 
 export function ConsentSettingsButton({ className }: { className?: string }) {
   return (
-    <button type="button" onClick={() => window.dispatchEvent(new Event("ctf:open-consent"))} className={className}>
+    <button type="button" onClick={() => window.dispatchEvent(new Event("site:open-consent"))} className={className}>
       Preferências de cookies
     </button>
   );

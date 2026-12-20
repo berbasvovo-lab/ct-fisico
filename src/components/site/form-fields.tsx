@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 export const fieldClass =
-  "block w-full min-h-12 rounded-none border border-white/15 bg-ink px-4 text-base text-white placeholder:text-white/40 transition-colors focus:border-red focus:outline-none aria-[invalid=true]:border-[#ff5a5f] disabled:opacity-60";
+  "block w-full min-h-12 rounded-none border border-white/15 bg-ink px-4 text-base text-white placeholder:text-white/40 transition-colors focus:border-brand focus:outline-none aria-[invalid=true]:border-[#ff5a5f] disabled:opacity-60";
 
 export function Field({
   id,
@@ -71,7 +71,7 @@ export function ConsentCheck({
           onChange={(e) => onChange(e.target.checked)}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="mt-0.5 size-5 shrink-0 accent-[#e50914]"
+          className="mt-0.5 size-5 shrink-0 accent-brand"
         />
         <span>{children}</span>
       </label>

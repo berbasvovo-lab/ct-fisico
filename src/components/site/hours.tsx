@@ -3,7 +3,7 @@
 import { useClientValue } from "@/lib/use-client-value";
 import { CalendarClock } from "lucide-react";
 import type { Modality, OpeningHours, SpecialHours } from "@/lib/content/types";
-import { WEEKDAYS, fmtTime, nowInSaoPaulo } from "@/lib/hours";
+import { WEEKDAYS, fmtPeriod, fmtTime, nowInSaoPaulo, periodsOf } from "@/lib/hours";
 import { scheduleText } from "@/lib/modality";
 import { OpenBadge } from "./open-status";
 import { SectionHeading } from "./ui-bits";
@@ -28,15 +28,16 @@ export function Hours({ hours, specialHours, modalities }: { hours: OpeningHours
             <tbody>
               {order.map((wd) => {
                 const h = hours.find((x) => x.weekday === wd);
+                const periods = periodsOf(h);
                 const isToday = today === wd;
                 return (
                   <tr key={wd} className={cn("border-b border-white/10", isToday && "bg-white/[0.04]")}>
                     <th scope="row" className={cn("py-4 pl-3 pr-4 font-normal", isToday ? "text-white" : "text-white/80")}>
-                      <span className={cn(isToday && "border-l-4 border-red pl-3 -ml-3")}>{WEEKDAYS[wd]}</span>
+                      <span className={cn(isToday && "border-l-4 border-brand pl-3 -ml-3")}>{WEEKDAYS[wd]}</span>
                       {isToday ? <span className="ml-2 text-sm text-mute">(hoje)</span> : null}
                     </th>
-                    <td className={cn("py-4 pr-3 text-right display text-2xl normal-case", h && !h.closed ? "text-white" : "text-mute")}>
-                      {!h || h.closed ? "Fechado" : `${fmtTime(h.opens)} – ${fmtTime(h.closes)}`}
+                    <td className={cn("py-4 pr-3 text-right display text-2xl normal-case", periods.length ? "text-white" : "text-mute")}>
+                      {periods.length ? periods.map((p) => <span key={p.opens} className="block whitespace-nowrap sm:inline sm:[&+&]:ml-5">{fmtPeriod(p)}</span>) : "Fechado"}
                     </td>
                   </tr>
                 );
@@ -49,12 +50,12 @@ export function Hours({ hours, specialHours, modalities }: { hours: OpeningHours
         <div className="space-y-12">
           <div>
             <h3 className="sub flex items-center gap-2 text-lg font-semibold uppercase tracking-wide text-white">
-              <CalendarClock className="size-5 text-red" aria-hidden /> Feriados e horários especiais
+              <CalendarClock className="size-5 text-brand" aria-hidden /> Feriados e horários especiais
             </h3>
             {upcoming.length ? (
               <ul className="mt-5 space-y-3">
                 {upcoming.map((s) => (
-                  <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-2 border-l-4 border-red bg-ink px-5 py-4">
+                  <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-2 border-l-4 border-brand bg-ink px-5 py-4">
                     <span className="text-white">
                       {new Date(`${s.date}T12:00:00Z`).toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long" })}
                       {s.note ? <span className="block text-sm text-mute">{s.note}</span> : null}

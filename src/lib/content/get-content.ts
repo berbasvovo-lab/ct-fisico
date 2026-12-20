@@ -23,11 +23,12 @@ function partnerFaq(t: SiteTexts): Faq[] {
   const w = t.acceptsWellhub;
   const tp = t.acceptsTotalPass;
   if (w === null && tp === null) return [];
+  const names = [w !== null ? "Wellhub (Gympass)" : "", tp !== null ? "TotalPass" : ""].filter(Boolean);
   const parts: string[] = [];
   if (w !== null) parts.push(w ? "aceitamos Wellhub (Gympass)" : "não aceitamos Wellhub (Gympass)");
   if (tp !== null) parts.push(tp ? "aceitamos TotalPass" : "não aceitamos TotalPass");
   const answer = `No momento, ${parts.join(" e ")}. Para confirmar o plano do seu benefício, fale com a recepção pelo WhatsApp.`;
-  return [{ id: "partners", question: "A academia aceita Wellhub (Gympass) ou TotalPass?", answer, sort: 999, published: true }];
+  return [{ id: "partners", question: `A academia aceita ${names.join(" ou ")}?`, answer, sort: 999, published: true }];
 }
 
 /** Remove do conteúdo público tudo o que não está publicado. */
@@ -84,7 +85,13 @@ async function loadFromSupabase(): Promise<SiteContent | null> {
     const rows = <T>(r: { data: unknown }) => ((r.data as Record<string, unknown>[] | null) ?? []).map((x) => toCamel<T>(x));
     const s = settings.data as Record<string, unknown> | null;
     const texts: SiteTexts = { ...defaultContent.texts, ...((s?.texts as Partial<SiteTexts>) ?? {}) };
-    const hoursRows = rows<OpeningHours>(hours).map((h) => ({ ...h, opens: hhmm(h.opens), closes: hhmm(h.closes) }));
+    const hoursRows = rows<OpeningHours>(hours).map((h) => ({
+      ...h,
+      opens: hhmm(h.opens),
+      closes: hhmm(h.closes),
+      opens2: h.opens2 ? hhmm(h.opens2) : null,
+      closes2: h.closes2 ? hhmm(h.closes2) : null,
+    }));
 
     return {
       source: "supabase",

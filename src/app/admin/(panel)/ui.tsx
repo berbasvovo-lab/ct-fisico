@@ -11,7 +11,7 @@ export function Filters({ base, current, options }: { base: string; current?: st
             key={o.value}
             href={o.value ? `${base}?status=${o.value}` : base}
             aria-current={active ? "page" : undefined}
-            className={cn("border px-3 py-1.5 text-sm", active ? "border-red bg-red-strong text-white" : "border-white/15 text-white/80 hover:text-white")}
+            className={cn("border px-3 py-1.5 text-sm", active ? "border-brand bg-brand-strong text-on-brand" : "border-white/15 text-white/80 hover:text-white")}
           >
             {o.label}
           </Link>
@@ -35,7 +35,7 @@ export function PageTitle({ title, description, actions }: { title: string; desc
 
 export const adminBtn = {
   base: "inline-flex min-h-10 items-center justify-center gap-2 px-4 text-sm font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none",
-  primary: "bg-red-strong text-white hover:bg-red",
+  primary: "bg-brand-strong text-on-brand hover:bg-brand",
   ghost: "border border-white/20 text-white hover:border-white/50",
   danger: "border border-[#ff5a5f]/50 text-[#ff8a8e] hover:bg-[#ff5a5f]/10",
 };

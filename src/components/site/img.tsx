@@ -86,7 +86,7 @@ export function Img({ alt, quality = QUALITY, sizes: sizesProp, ...props }: Imag
   if (host === "images.unsplash.com") {
     return <Image {...common} alt={alt} loader={unsplashLoader} />;
   }
-  // Arquivos locais e do Supabase Storage passam pelo otimizador do Next (AVIF/WebP).
+  // Arquivos locais (public/academia) e do Supabase Storage passam pelo otimizador do Next (AVIF/WebP).
   const optimizable = host === null || (supabaseHost !== "" && host === supabaseHost);
   return <Image {...common} alt={alt} unoptimized={props.unoptimized ?? !optimizable} />;
 }

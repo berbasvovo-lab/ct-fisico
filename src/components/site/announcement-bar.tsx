@@ -28,7 +28,7 @@ export function AnnouncementBar({ announcements, specialHours }: { announcements
   if (!items.length) return null;
 
   return (
-    <div className="relative z-[51] bg-red-strong text-white" role="region" aria-label="Avisos">
+    <div className="relative z-[51] bg-brand-strong text-on-brand" role="region" aria-label="Avisos">
       <ul className="container-site flex flex-col gap-1 py-2 text-center text-sm md:flex-row md:justify-center md:gap-8">
         {items.map((i) => (
           <li key={i.key}>

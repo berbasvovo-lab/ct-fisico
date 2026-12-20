@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { academia } from "@/config/academia";
 import { business, links } from "@/config/business";
 import type { SiteContent } from "@/lib/content/types";
 import { summarizeHours } from "@/lib/hours";
@@ -15,15 +16,14 @@ export function Footer({ content, nav }: { content: SiteContent; nav: NavItem[] 
     content.events.length ? { href: "/eventos", label: "Eventos" } : null,
     { href: "/indique", label: "Indique um amigo" },
   ].filter(Boolean) as NavItem[];
-  const usesIllustrative = content.gallery.some((g) => g.illustrative);
 
   return (
     <footer className="border-t border-white/10 bg-ink pb-28 pt-16 md:pb-12">
       <div className="container-site grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <Logo logoUrl={content.texts.logoUrl} />
-          <p className="mt-6 max-w-xs text-mute">Academia e condicionamento físico em Marília – SP.</p>
-          <a href={business.instagramUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-white hover:text-red">
+          <p className="mt-6 max-w-xs text-mute">{academia.textos.rodape}</p>
+          <a href={business.instagramUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-white hover:text-brand">
             <InstagramIcon className="size-5" /> {business.instagramHandle}
           </a>
         </div>
@@ -68,7 +68,7 @@ export function Footer({ content, nav }: { content: SiteContent; nav: NavItem[] 
       </div>
       <div className="container-site mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-mute md:flex-row md:items-center md:justify-between md:pr-28">
         <p>
-          © {year} {business.fullName}.{usesIllustrative ? " Algumas imagens são ilustrativas (Unsplash)." : ""}
+          © {year} {business.fullName}.{academia.demonstracao ? " Site de demonstração: não é o site oficial da academia." : ""}{academia.imagensIlustrativas ? " As fotos são ilustrativas (Unsplash)." : ""}
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           <Link href="/politica-de-privacidade" className="hover:text-white">

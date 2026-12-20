@@ -1,6 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
+import { academia } from "./src/config/academia";
 
 const supabaseHost = (() => {
   try {
@@ -37,6 +38,8 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
+          // Demonstração: reforça o noindex também em imagens e arquivos.
+          ...(academia.demonstracao ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },

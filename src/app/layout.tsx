@@ -1,28 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Archivo_Black, Inter, Oswald } from "next/font/google";
+import { Anton, Inter, Oswald } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
+import { academia } from "@/config/academia";
 import { business, siteUrl } from "@/config/business";
 import "./globals.css";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
 const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald", display: "swap", weight: ["400", "500", "600"] });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-/** Fonte usada só nos textos do selo (logo), próxima da tipografia original. */
-const brand = Archivo_Black({ weight: "400", subsets: ["latin"], variable: "--font-brand", display: "swap" });
 
-const title = "CT Físico | Academia em Marília – SP, no Jardim Morumbi";
-const description =
-  "Academia CT Físico em Marília: musculação, Funcional, Fitdance, G.A.P e Ritbox na Av. Maria Fernandes Cavalari, 2022 – Jardim Morumbi. Aberta de segunda a sexta das 5h às 22h.";
+const { seo, cores, demonstracao } = academia;
+const title = seo.titulo;
+const description = seo.descricao;
+
+/** Paleta da marca (academia.cores) → variáveis usadas em globals.css. */
+const palette = {
+  "--ink": cores.fundo,
+  "--coal": cores.superficie,
+  "--steel": cores.superficieClara,
+  "--mute": cores.textoSuave,
+  "--brand": cores.destaque,
+  "--brand-strong": cores.destaqueForte,
+  "--brand-deep": cores.destaqueEscuro,
+  "--on-brand": cores.sobreDestaque,
+} as React.CSSProperties;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: title, template: "%s | CT Físico Marília" },
+  title: { default: title, template: `%s | ${seo.sufixo}` },
   description,
-  applicationName: business.name,
-  keywords: [
-    "academia em Marília", "academia Marília SP", "academia Jardim Morumbi Marília", "musculação em Marília",
-    "CT Físico Marília", "academia perto de mim", "academia para iniciantes em Marília", "funcional Marília", "fitdance Marília",
-  ],
+  applicationName: business.fullName,
+  keywords: seo.palavrasChave,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -33,7 +41,8 @@ export const metadata: Metadata = {
     description,
   },
   twitter: { card: "summary_large_image", title, description },
-  robots: { index: true, follow: true },
+  // Enquanto for demonstração, os buscadores não devem indexar o site.
+  robots: demonstracao ? { index: false, follow: false } : { index: true, follow: true },
   verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
     : undefined,
@@ -41,13 +50,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#090909",
+  themeColor: cores.fundo,
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${anton.variable} ${oswald.variable} ${inter.variable} ${brand.variable}`}>
+    <html lang="pt-BR" className={`${anton.variable} ${oswald.variable} ${inter.variable}`} style={palette}>
       <body>
         {children}
         <Toaster position="top-center" theme="dark" />

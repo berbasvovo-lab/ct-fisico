@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PICK_MODALITY_EVENT } from "./quiz";
+import { TrackedLink } from "./wa-link";
+import { business, links } from "@/config/business";
 import { useClientValue } from "@/lib/use-client-value";
 import { CalendarCheck, CircleCheck, Pencil } from "lucide-react";
 import type { Modality, OpeningHours, SpecialHours } from "@/lib/content/types";
@@ -88,7 +90,7 @@ export function TrialSection({
   }
 
   const message = [
-    "Olá! Conheci a CT Físico pelo site e gostaria de agendar:",
+    `Olá! Conheci a ${business.fullName} pelo site e gostaria de agendar:`,
     `• ${
       form.modality === VISIT
         ? "Visita para conhecer a academia"
@@ -105,7 +107,7 @@ export function TrialSection({
 
   async function confirm() {
     if (sending) return;
-    if (sessionStorage.getItem(`ctf_trial_${key}`)) {
+    if (sessionStorage.getItem(`site_trial_${key}`)) {
       setDuplicate(true);
       setStep("sent");
       return;
@@ -125,7 +127,7 @@ export function TrialSection({
     } catch {
       /* o pedido já foi aberto no WhatsApp */
     }
-    sessionStorage.setItem(`ctf_trial_${key}`, "1");
+    sessionStorage.setItem(`site_trial_${key}`, "1");
     setSending(false);
     setStep("sent");
   }
@@ -133,7 +135,7 @@ export function TrialSection({
   const maxDate = today ? addDays(today, 60) : undefined;
 
   return (
-    <section id="agendar" aria-labelledby="agendar-title" className="relative bg-red-strong py-24 md:py-32">
+    <section id="agendar" aria-labelledby="agendar-title" className="relative bg-brand-deep py-24 md:py-32">
       <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/3 bg-[repeating-linear-gradient(-14deg,transparent_0_22px,rgba(0,0,0,0.07)_22px_24px)] lg:block" />
       <div className="container-site relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div>
@@ -157,6 +159,15 @@ export function TrialSection({
               O horário depende de confirmação da recepção.
             </li>
           </ul>
+          {trialClassOffered && links.trialAgenda ? (
+            <p className="mt-8 text-white">
+              Prefere marcar direto?{" "}
+              <TrackedLink href={links.trialAgenda} target="_blank" rel="noopener noreferrer" label="agenda-online" className="font-semibold underline underline-offset-4">
+                Use a agenda online da academia
+              </TrackedLink>
+              .
+            </p>
+          ) : null}
         </div>
 
         <div className="bg-ink p-6 shadow-[12px_12px_0_0_rgba(0,0,0,0.35)] md:p-9">
@@ -248,7 +259,7 @@ export function TrialSection({
               </Field>
               <div className="sm:col-span-2">
                 <ConsentCheck id="t-consent" checked={form.consent} onChange={(v) => set("consent", v)} error={errors.consent}>
-                  Autorizo a CT Físico a usar meus dados para responder a esta solicitação, conforme a{" "}
+                  Autorizo a {business.name} a usar meus dados para responder a esta solicitação, conforme a{" "}
                   <Link href="/politica-de-privacidade" className="text-white underline underline-offset-2">
                     Política de Privacidade
                   </Link>

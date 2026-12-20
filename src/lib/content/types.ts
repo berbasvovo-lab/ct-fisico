@@ -58,7 +58,6 @@ export type GalleryCategory =
   | "musculacao"
   | "equipamentos"
   | "cardio"
-  | "funcional"
   | "vestiarios"
   | "estacionamento"
   | "ambiente";
@@ -99,6 +98,9 @@ export interface OpeningHours {
   weekday: Weekday;
   opens: string;
   closes: string;
+  /** Segundo período do dia (ex.: 16:00–21:00). null/ausente = só um período. */
+  opens2?: string | null;
+  closes2?: string | null;
   closed: boolean;
 }
 
@@ -169,7 +171,7 @@ export interface SiteTexts {
   /** Itens da seção "Sobre" — só os confirmados aparecem. */
   aboutHighlights: { title: string; text: string; published: boolean }[];
   /** Estrutura/comodidades. */
-  amenities: { label: string; published: boolean }[];
+  amenities: { label: string; icon?: string; published: boolean }[];
   locationReferences: string[];
   parkingInfo: string;
   trialClassOffered: boolean;

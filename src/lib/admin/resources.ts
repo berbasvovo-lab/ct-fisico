@@ -39,7 +39,7 @@ export interface ResourceDef {
 
 const published: FieldDef = { name: "published", label: "Publicado no site", type: "boolean", inList: true, hint: "Desmarcado = fica oculto até a confirmação." };
 const sort: FieldDef = { name: "sort", label: "Ordem", type: "number", hint: "Menor número aparece primeiro." };
-const slug: FieldDef = { name: "slug", label: "Endereço (slug)", type: "text", required: true, hint: "Letras minúsculas e hífens, ex.: treino-funcional." };
+const slug: FieldDef = { name: "slug", label: "Endereço (slug)", type: "text", required: true, hint: "Letras minúsculas e hífens, ex.: treino-de-pernas." };
 
 export const RESOURCES: ResourceDef[] = [
   {
@@ -124,7 +124,6 @@ export const RESOURCES: ResourceDef[] = [
           { value: "musculacao", label: "Musculação" },
           { value: "equipamentos", label: "Equipamentos" },
           { value: "cardio", label: "Cardio" },
-          { value: "funcional", label: "Funcional" },
           { value: "vestiarios", label: "Vestiários" },
           { value: "estacionamento", label: "Estacionamento" },
           { value: "ambiente", label: "Ambiente" },
@@ -267,7 +266,7 @@ export const RESOURCES: ResourceDef[] = [
     table: "announcements",
     title: "Avisos do topo",
     singular: "aviso",
-    description: "Faixa vermelha acima do menu, para comunicados e notificações.",
+    description: "Faixa colorida acima do menu, para comunicados e notificações.",
     orderBy: { column: "starts_at", ascending: false },
     fields: [
       { name: "message", label: "Mensagem", type: "text", required: true, inList: true },

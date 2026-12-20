@@ -5,6 +5,7 @@ import { formatPhone } from "@/lib/whatsapp";
 import { PageTitle, Empty, Filters, adminBtn } from "../ui";
 import { StatusSelect, ContactButtons } from "../records";
 import { cn } from "@/lib/utils";
+import { business } from "@/config/business";
 
 export const metadata: Metadata = { title: "Interessados" };
 
@@ -94,7 +95,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                     <StatusSelect kind="lead" id={r.id} value={r.status} options={STATUSES} />
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-right">
-                    <ContactButtons kind="lead" id={r.id} phone={r.phone} message={`Olá, ${r.name.split(" ")[0]}! Aqui é da CT Físico. Recebemos seu contato pelo site.`} />
+                    <ContactButtons kind="lead" id={r.id} phone={r.phone} message={`Olá, ${r.name.split(" ")[0]}! Aqui é da ${business.name}. Recebemos seu contato pelo site.`} />
                   </td>
                 </tr>
               ))}

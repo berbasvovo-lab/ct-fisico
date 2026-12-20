@@ -76,7 +76,7 @@ const textsSchema = z.object({
   aboutImageUrl: z.string().max(1000),
   aboutImageAlt: z.string().max(200),
   aboutHighlights: z.array(z.object({ title: z.string().max(80), text: z.string().max(400), published: z.boolean() })).max(20),
-  amenities: z.array(z.object({ label: z.string().max(60), published: z.boolean() })).max(30),
+  amenities: z.array(z.object({ label: z.string().max(60), icon: z.string().max(40).optional(), published: z.boolean() })).max(30),
   locationReferences: z.array(z.string().max(200)).max(10),
   parkingInfo: z.string().max(400),
   trialClassOffered: z.boolean(),
@@ -104,15 +104,29 @@ export async function saveTexts(texts: SiteTexts, rating: { value: number; count
   return { ok: true };
 }
 
+const hhmmSchema = z.string().regex(/^\d{2}:\d{2}$/);
 const hoursSchema = z
-  .array(z.object({ weekday: z.number().int().min(0).max(6), opens: z.string().regex(/^\d{2}:\d{2}$/), closes: z.string().regex(/^\d{2}:\d{2}$/), closed: z.boolean() }))
+  .array(
+    z.object({
+      weekday: z.number().int().min(0).max(6),
+      opens: hhmmSchema,
+      closes: hhmmSchema,
+      opens2: hhmmSchema.nullable(),
+      closes2: hhmmSchema.nullable(),
+      closed: z.boolean(),
+    }),
+  )
   .length(7);
 
-export async function saveHours(hours: { weekday: number; opens: string; closes: string; closed: boolean }[]): Promise<Result> {
+export async function saveHours(hours: z.input<typeof hoursSchema>): Promise<Result> {
   const { db } = await requireAdmin();
   const parsed = hoursSchema.safeParse(hours);
   if (!parsed.success) return { ok: false, error: "Horários inválidos. Use o formato HH:MM." };
   if (parsed.data.some((h) => !h.closed && h.opens >= h.closes)) return { ok: false, error: "O horário de fechamento deve ser depois da abertura." };
+  if (parsed.data.some((h) => !h.closed && (h.opens2 === null) !== (h.closes2 === null))) return { ok: false, error: "Preencha a abertura e o fechamento do segundo período." };
+  if (parsed.data.some((h) => !h.closed && h.opens2 && h.closes2 && (h.opens2 <= h.closes || h.opens2 >= h.closes2))) {
+    return { ok: false, error: "O segundo período deve começar depois do primeiro e fechar depois de abrir." };
+  }
   const { error } = await db.from("opening_hours").upsert(parsed.data);
   if (error) return { ok: false, error: error.message };
   refreshSite();

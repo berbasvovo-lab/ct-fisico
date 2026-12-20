@@ -15,7 +15,6 @@ export const CATEGORY_LABELS: Record<GalleryCategory, string> = {
   musculacao: "Musculação",
   equipamentos: "Equipamentos",
   cardio: "Cardio",
-  funcional: "Funcional",
   vestiarios: "Vestiários",
   estacionamento: "Estacionamento",
   ambiente: "Ambiente",
@@ -68,7 +67,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
             intro={
               allIllustrative
                 ? "Imagens ilustrativas enquanto as fotos oficiais da academia não são publicadas. Venha ver o espaço pessoalmente."
-                : "Conheça o espaço da CT Físico. Toque em uma foto para ampliar."
+                : "Conheça o espaço da academia. Toque em uma foto para ampliar."
             }
             className="mb-0 md:mb-0"
           />
@@ -85,7 +84,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
                   }}
                   className={cn(
                     "sub min-h-10 border px-4 text-sm font-medium uppercase tracking-wide transition-colors",
-                    filter === c ? "border-red bg-red-strong text-white" : "border-white/15 text-white/80 hover:border-white/50 hover:text-white",
+                    filter === c ? "border-brand bg-brand-strong text-on-brand" : "border-white/15 text-white/80 hover:border-white/50 hover:text-white",
                   )}
                 >
                   {c === "todas" ? "Todas" : CATEGORY_LABELS[c]}
@@ -186,15 +185,15 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
             </div>
             {visible.length > 1 ? (
               <>
-                <button type="button" onClick={() => go(-1)} className="absolute left-2 top-1/2 grid size-12 -translate-y-1/2 place-items-center bg-ink/70 text-white hover:bg-red-strong md:left-6" aria-label="Foto anterior">
+                <button type="button" onClick={() => go(-1)} className="absolute left-2 top-1/2 grid size-12 -translate-y-1/2 place-items-center bg-ink/70 text-white hover:bg-brand-strong hover:text-on-brand md:left-6" aria-label="Foto anterior">
                   <ChevronLeft className="size-7" aria-hidden />
                 </button>
-                <button type="button" onClick={() => go(1)} className="absolute right-2 top-1/2 grid size-12 -translate-y-1/2 place-items-center bg-ink/70 text-white hover:bg-red-strong md:right-6" aria-label="Próxima foto">
+                <button type="button" onClick={() => go(1)} className="absolute right-2 top-1/2 grid size-12 -translate-y-1/2 place-items-center bg-ink/70 text-white hover:bg-brand-strong hover:text-on-brand md:right-6" aria-label="Próxima foto">
                   <ChevronRight className="size-7" aria-hidden />
                 </button>
               </>
             ) : null}
-            <DialogClose className="absolute right-3 top-3 grid size-12 place-items-center bg-ink/70 text-white hover:bg-red-strong" aria-label="Fechar">
+            <DialogClose className="absolute right-3 top-3 grid size-12 place-items-center bg-ink/70 text-white hover:bg-brand-strong hover:text-on-brand" aria-label="Fechar">
               <X className="size-7" aria-hidden />
             </DialogClose>
           </DialogContent>

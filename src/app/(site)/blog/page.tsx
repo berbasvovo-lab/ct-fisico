@@ -3,14 +3,14 @@ import Link from "next/link";
 import { getContent } from "@/lib/content/get-content";
 import { EmptyState, PageHero } from "@/components/site/page-hero";
 import { Img } from "@/components/site/img";
-import { business } from "@/config/business";
+import { business, cityState } from "@/config/business";
 import { btn } from "@/components/site/ui-bits";
 import { cn } from "@/lib/utils";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Conteúdos sobre treino, saúde e novidades da CT Físico em Marília – SP.",
+  description: `Conteúdos sobre treino, saúde e novidades da ${business.name} em ${cityState}.`,
   alternates: { canonical: "/blog" },
 };
 

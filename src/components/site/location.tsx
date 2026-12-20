@@ -16,7 +16,7 @@ export function Location({ references, parkingInfo }: { references: string[]; pa
           <SectionHeading id="localizacao-title" title="Localização" />
           <address className="not-italic">
             <p className="flex gap-3 text-xl leading-relaxed text-white">
-              <MapPin className="mt-1 size-6 shrink-0 text-red" aria-hidden />
+              <MapPin className="mt-1 size-6 shrink-0 text-brand" aria-hidden />
               <span>
                 {business.address.street}
                 <br />
@@ -26,7 +26,7 @@ export function Location({ references, parkingInfo }: { references: string[]; pa
               </span>
             </p>
             <p className="mt-5 flex gap-3 text-lg text-white">
-              <Phone className="mt-1 size-5 shrink-0 text-red" aria-hidden />
+              <Phone className="mt-1 size-5 shrink-0 text-brand" aria-hidden />
               <a href={links.tel} className="underline-offset-4 hover:underline">
                 {business.phoneDisplay}
               </a>
@@ -35,7 +35,7 @@ export function Location({ references, parkingInfo }: { references: string[]; pa
 
           {parkingInfo ? (
             <p className="mt-5 flex gap-3 text-mute">
-              <Car className="mt-0.5 size-5 shrink-0 text-red" aria-hidden /> {parkingInfo}
+              <Car className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden /> {parkingInfo}
             </p>
           ) : null}
           {references.length ? (
@@ -78,7 +78,7 @@ export function Location({ references, parkingInfo }: { references: string[]; pa
               onClick={() => setShowMap(true)}
               className="group absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_center,#262626_0,#171717_70%)] p-6 text-center"
             >
-              <span className="grid size-16 place-items-center rounded-full bg-red-strong text-white transition-transform group-hover:scale-110">
+              <span className="grid size-16 place-items-center rounded-full bg-brand-strong text-on-brand transition-transform group-hover:scale-110">
                 <MapPin className="size-8" aria-hidden />
               </span>
               <span className="display text-3xl text-white">Ver mapa interativo</span>

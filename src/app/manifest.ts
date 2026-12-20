@@ -1,14 +1,16 @@
 import type { MetadataRoute } from "next";
+import { academia } from "@/config/academia";
+import { business } from "@/config/business";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "CT Físico – Centro de Treinamento",
-    short_name: "CT Físico",
-    description: "Academia em Marília – SP, no Jardim Morumbi.",
+    name: business.fullName,
+    short_name: business.name,
+    description: academia.seo.descricao,
     start_url: "/",
     display: "standalone",
-    background_color: "#090909",
-    theme_color: "#090909",
+    background_color: academia.cores.fundo,
+    theme_color: academia.cores.fundo,
     lang: "pt-BR",
     icons: [
       { src: "/icon", sizes: "512x512", type: "image/png" },

@@ -27,7 +27,7 @@ export const toMinutes = (hhmm: string) => {
 
 export const fmtTime = (hhmm: string) => {
   const [h, m] = hhmm.split(":");
-  return m === "00" ? `${Number(h)}h` : `${Number(h)}h${m}`;
+  return m === "00" ? `${h.padStart(2, "0")}h` : `${h.padStart(2, "0")}h${m}`;
 };
 
 export function addDays(isoDate: string, days: number) {
@@ -40,18 +40,39 @@ export function weekdayOf(isoDate: string): Weekday {
   return new Date(`${isoDate}T12:00:00Z`).getUTCDay() as Weekday;
 }
 
-/** Intervalo de funcionamento de uma data, considerando horários especiais. */
+export interface Period {
+  opens: string;
+  closes: string;
+}
+
+/** Períodos de um dia da semana, em ordem. Fechado = lista vazia. */
+export function periodsOf(h: OpeningHours | undefined): Period[] {
+  if (!h || h.closed) return [];
+  const list: Period[] = [{ opens: h.opens, closes: h.closes }];
+  if (h.opens2 && h.closes2) list.push({ opens: h.opens2, closes: h.closes2 });
+  return list.sort((a, b) => a.opens.localeCompare(b.opens));
+}
+
+export const fmtPeriod = (p: Period) => `${fmtTime(p.opens)}–${fmtTime(p.closes)}`;
+
+/** Funcionamento de uma data, considerando horários especiais. */
 export function hoursForDate(isoDate: string, hours: OpeningHours[], special: SpecialHours[]) {
   const sp = special.find((s) => s.date === isoDate);
-  if (sp) return { closed: sp.closed, opens: sp.opens, closes: sp.closes, note: sp.note, special: true };
-  const h = hours.find((x) => x.weekday === weekdayOf(isoDate));
-  if (!h) return { closed: true, opens: "00:00", closes: "00:00", note: "", special: false };
-  return { closed: h.closed, opens: h.opens, closes: h.closes, note: "", special: false };
+  if (sp) {
+    const periods: Period[] = sp.closed ? [] : [{ opens: sp.opens, closes: sp.closes }];
+    return { closed: !periods.length, periods, note: sp.note, special: true };
+  }
+  const periods = periodsOf(hours.find((x) => x.weekday === weekdayOf(isoDate)));
+  return { closed: !periods.length, periods, note: "", special: false };
 }
 
 export interface OpenStatus {
   open: boolean;
-  /** Texto curto: "Aberto até 22h" / "Fechado · abre amanhã às 5h". */
+  /** "Aberto agora" ou "Fechado agora". */
+  state: string;
+  /** Próxima mudança: "Fecha às 21h", "Reabre às 16h", "Abre às 06h", "Abre amanhã às 08h". */
+  next: string;
+  /** Texto completo: "Fechado agora · Reabre às 16h". */
   label: string;
   /** Minutos até a próxima mudança (abrir ou fechar). */
   minutesUntilChange: number | null;
@@ -60,57 +81,49 @@ export interface OpenStatus {
 
 export function openStatus(hours: OpeningHours[], special: SpecialHours[], date = new Date()): OpenStatus {
   const now = nowInSaoPaulo(date);
-  const today = hoursForDate(now.isoDate, hours, special);
-  if (!today.closed) {
-    const o = toMinutes(today.opens);
-    const c = toMinutes(today.closes);
-    if (now.minutes >= o && now.minutes < c) {
-      return { open: true, label: `Aberto até ${fmtTime(today.closes)}`, minutesUntilChange: c - now.minutes, nextOpen: null };
-    }
+  const make = (open: boolean, next: string, mins: number | null, nextOpen: OpenStatus["nextOpen"]): OpenStatus => {
+    const state = open ? "Aberto agora" : "Fechado agora";
+    return { open, state, next, label: next ? `${state} · ${next}` : state, minutesUntilChange: mins, nextOpen };
+  };
+
+  const { periods } = hoursForDate(now.isoDate, hours, special);
+  for (const [i, p] of periods.entries()) {
+    const o = toMinutes(p.opens);
+    const c = toMinutes(p.closes);
+    if (now.minutes >= o && now.minutes < c) return make(true, `Fecha às ${fmtTime(p.closes)}`, c - now.minutes, null);
     if (now.minutes < o) {
-      return {
-        open: false,
-        label: `Fechado · abre hoje às ${fmtTime(today.opens)}`,
-        minutesUntilChange: o - now.minutes,
-        nextOpen: { isoDate: now.isoDate, time: today.opens },
-      };
+      // i > 0: já abriu hoje e está no intervalo entre os turnos
+      return make(false, `${i > 0 ? "Reabre" : "Abre"} às ${fmtTime(p.opens)}`, o - now.minutes, { isoDate: now.isoDate, time: p.opens });
     }
   }
   for (let i = 1; i <= 14; i++) {
     const d = addDays(now.isoDate, i);
-    const h = hoursForDate(d, hours, special);
-    if (!h.closed) {
-      const mins = i * 1440 - now.minutes + toMinutes(h.opens);
-      const when = i === 1 ? "amanhã" : WEEKDAYS[weekdayOf(d)].toLowerCase().replace("-feira", "");
-      return {
-        open: false,
-        label: `Fechado · abre ${when} às ${fmtTime(h.opens)}`,
-        minutesUntilChange: mins,
-        nextOpen: { isoDate: d, time: h.opens },
-      };
-    }
+    const first = hoursForDate(d, hours, special).periods[0];
+    if (!first) continue;
+    const mins = i * 1440 - now.minutes + toMinutes(first.opens);
+    const when = i === 1 ? "amanhã" : i < 7 ? WEEKDAYS[weekdayOf(d)].toLowerCase().replace("-feira", "") : `em ${d.slice(8)}/${d.slice(5, 7)}`;
+    return make(false, `Abre ${when} às ${fmtTime(first.opens)}`, mins, { isoDate: d, time: first.opens });
   }
-  return { open: false, label: "Fechado", minutesUntilChange: null, nextOpen: null };
+  return make(false, "", null, null);
 }
 
-/** Agrupa dias consecutivos com o mesmo horário: ["Seg a sex · 5h–22h", "Sáb · 9h–12h"]. */
+/** Agrupa dias consecutivos com o mesmo horário: [{ label: "Seg a sex", periods: ["06h–10h", "16h–21h"] }]. */
 export function summarizeHours(hours: OpeningHours[]) {
   const order: Weekday[] = [1, 2, 3, 4, 5, 6, 0];
-  const groups: { days: Weekday[]; text: string }[] = [];
+  const groups: { days: Weekday[]; periods: string[] }[] = [];
   for (const wd of order) {
-    const h = hours.find((x) => x.weekday === wd);
-    if (!h || h.closed) continue;
-    const text = `${fmtTime(h.opens)}–${fmtTime(h.closes)}`;
+    const periods = periodsOf(hours.find((x) => x.weekday === wd)).map(fmtPeriod);
+    if (!periods.length) continue;
     const last = groups[groups.length - 1];
     const prevWd = last ? last.days[last.days.length - 1] : null;
     const consecutive = prevWd !== null && order.indexOf(wd) === order.indexOf(prevWd) + 1;
-    if (last && last.text === text && consecutive) last.days.push(wd);
-    else groups.push({ days: [wd], text });
+    if (last && last.periods.join() === periods.join() && consecutive) last.days.push(wd);
+    else groups.push({ days: [wd], periods });
   }
   return groups.map((g) => {
     const first = WEEKDAYS_SHORT[g.days[0]];
     const label = g.days.length > 1 ? `${first} a ${WEEKDAYS_SHORT[g.days[g.days.length - 1]].toLowerCase()}` : first;
-    return { label, time: g.text };
+    return { label, periods: g.periods, time: g.periods.join(" e ") };
   });
 }
 
@@ -126,7 +139,7 @@ export function fmtDuration(mins: number) {
 /**
  * Horários disponíveis (de 30 em 30 min) para agendar visita numa data,
  * respeitando o funcionamento e, se houver, os horários da modalidade.
- * A última opção fica 1h antes do fechamento.
+ * A última opção de cada período fica 1h antes do fechamento.
  */
 export function bookableTimes(
   isoDate: string,
@@ -138,17 +151,18 @@ export function bookableTimes(
   const day = hoursForDate(isoDate, hours, special);
   if (day.closed || isoDate < now.isoDate) return [];
   const pad = (n: number) => String(n).padStart(2, "0");
-  const open = toMinutes(day.opens);
-  const close = toMinutes(day.closes);
+  const ranges = day.periods.map((p) => ({ open: toMinutes(p.opens), close: toMinutes(p.closes) }));
 
   // Modalidade com turmas cadastradas → só os inícios das turmas do dia.
   // Sem turmas → de 30 em 30 min, até 1h antes de fechar.
   const candidates = modalitySchedule.length
     ? modalitySchedule.filter((s) => s.weekday === weekdayOf(isoDate)).map((s) => toMinutes(s.start))
-    : Array.from({ length: Math.max(0, Math.floor((close - 60 - open) / 30) + 1) }, (_, i) => open + i * 30);
+    : ranges.flatMap(({ open, close }) =>
+        Array.from({ length: Math.max(0, Math.floor((close - 60 - open) / 30) + 1) }, (_, i) => open + i * 30),
+      );
 
   const slots = candidates
-    .filter((t) => t >= open && t < close)
+    .filter((t) => ranges.some((r) => t >= r.open && t < r.close))
     .filter((t) => !(isoDate === now.isoDate && t <= now.minutes + 60))
     .map((t) => `${pad(Math.floor(t / 60))}:${pad(t % 60)}`);
   return [...new Set(slots)].sort();

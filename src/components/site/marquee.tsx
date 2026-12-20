@@ -12,6 +12,7 @@ import {
   useVelocity,
   wrap,
 } from "motion/react";
+import { cityState } from "@/config/business";
 import type { Modality } from "@/lib/content/types";
 
 /** Velocidade base em % da largura de uma cópia por segundo. */
@@ -44,13 +45,13 @@ export function ModalityMarquee({ modalities }: { modalities: Modality[] }) {
   });
 
   if (!modalities.length) return null;
-  const words = [...modalities.map((m) => m.name), "Marília – SP"];
+  const words = [...modalities.map((m) => m.name), cityState];
   const run = Array.from({ length: Math.max(2, Math.ceil(10 / words.length)) }, () => words).flat();
 
   return (
     <div className="relative z-10 -my-6 overflow-hidden py-6" role="region" aria-label={`Modalidades: ${modalities.map((m) => m.name).join(", ")}`}>
       <div
-        className="-mx-8 -rotate-1 overflow-hidden border-y-4 border-ink bg-red-strong py-4 md:py-5"
+        className="-mx-8 -rotate-1 overflow-hidden border-y-4 border-ink bg-brand-strong py-4 md:py-5"
         onPointerEnter={() => (paused.current = true)}
         onPointerLeave={() => (paused.current = false)}
       >
@@ -59,7 +60,7 @@ export function ModalityMarquee({ modalities }: { modalities: Modality[] }) {
             <ul key={copy} className="flex shrink-0 items-center">
               {run.map((w, i) => (
                 <li key={`${copy}-${i}`} className="flex items-center">
-                  <span className="display whitespace-nowrap px-6 text-3xl text-white md:px-8 md:text-5xl">{w}</span>
+                  <span className="display whitespace-nowrap px-6 text-3xl text-on-brand md:px-8 md:text-5xl">{w}</span>
                   <span className="size-3 rotate-45 bg-ink md:size-4" />
                 </li>
               ))}

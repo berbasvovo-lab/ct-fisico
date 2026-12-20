@@ -1,6 +1,15 @@
-# CT Físico — site e painel
+# Academia Oficial Fit — site e painel
 
-Site institucional da academia **CT Físico** (Av. Maria Fernandes Cavalari, 2022 – Jardim Morumbi, Marília – SP), com painel administrativo para a equipe editar conteúdo e acompanhar pedidos.
+Demonstração de site para a **Academia Oficial Fit** (Rua João Bernardo Filho, 31 – Jardim Nazareth, Marília – SP), com painel administrativo opcional.
+
+> **Site de demonstração:** está com `noindex` e avisa no rodapé que não é o site oficial. Para publicar de verdade, mude `demonstracao` para `false` em `src/config/academia.ts`.
+
+## Adaptar para outra academia
+
+1. Edite **`src/config/academia.ts`**: nome, logotipo, cores, endereço, contatos, horários, modalidades, planos, textos, mensagens e SEO.
+2. Troque os arquivos de **`public/academia/`** (fotos e logotipo).
+
+Os componentes leem tudo desse arquivo. Textos fixos que servem a qualquer academia (rótulos de botões, política de privacidade) continuam nos componentes; revise a política.
 
 **Tecnologias:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui (Base UI), Lucide, Motion, Supabase (banco, login e arquivos) e Vercel.
 
@@ -15,10 +24,10 @@ Requisitos: Node.js 20.9 ou mais recente.
 ```bash
 npm install
 cp .env.example .env.local   # no Windows: copy .env.example .env.local
-npm run dev                  # http://localhost:3000
+npm run dev                  # http://localhost:3000 (use -- -p 3001 para outra porta)
 ```
 
-O site funciona **sem nenhuma variável configurada**. Nesse modo ele usa o conteúdo padrão de `src/content/defaults.ts`, e os formulários enviam tudo pelo WhatsApp. Para ter o painel, os pedidos salvos e as estatísticas, configure o Supabase.
+O site funciona **sem nenhuma variável configurada**. Nesse modo ele usa o conteúdo de `src/config/academia.ts`, e os formulários enviam tudo pelo WhatsApp. Para ter o painel, os pedidos salvos e as estatísticas, configure o Supabase.
 
 Outros comandos:
 
@@ -79,7 +88,7 @@ Pelo painel (`/admin`):
 | Visitas e aulas | Pedidos do formulário: confirmar, marcar como realizada ou cancelar, responder pelo WhatsApp, exportar CSV, excluir a pedido do titular |
 | Interessados | Contatos, indicações e campanhas, com status e exportação CSV |
 | Textos e nota Google | Título e subtítulo da abertura, “Nossa academia”, destaques, comodidades, Wellhub/TotalPass, aula experimental, logo e nota do Google |
-| Horários | Funcionamento por dia da semana (o site mostra “aberto/fechado agora”) |
+| Horários | Funcionamento por dia da semana com até dois períodos por dia (o site mostra “aberto/fechado agora” e o próximo horário) |
 | Feriados e horários especiais | Datas que alteram o funcionamento; aparecem também no aviso do topo |
 | Planos | Valores (vazio = “Consultar valores pelo WhatsApp”), benefícios, condições, destaque |
 | Modalidades | Texto, foto e horários das turmas (formato `seg 07:00-08:00`) |
@@ -92,10 +101,7 @@ Pelo painel (`/admin`):
 
 As alterações aparecem no site em poucos segundos.
 
-Sem Supabase, edite direto os arquivos:
-
-- `src/content/defaults.ts`: conteúdo;
-- `src/config/business.ts`: dados fixos do negócio (telefone, endereço, coordenadas).
+Sem Supabase, edite só `src/config/academia.ts`.
 
 ## 5. Integrações
 
@@ -107,7 +113,7 @@ Sem Supabase, edite direto os arquivos:
 | **Avaliações do Google** | Preencha `NEXT_PUBLIC_GOOGLE_PLACE_ID` e `GOOGLE_PLACES_API_KEY` (Places API New, chave restrita). A nota, o total e até 5 avaliações recentes passam a vir da API oficial (atualizados a cada 24 h), com o link “Avaliar a academia” abrindo direto o formulário do Google. |
 | **Google Agenda, CRM e atendimento** | Configure `TRIAL_WEBHOOK_URL` e `LEAD_WEBHOOK_URL`. Cada pedido é enviado em JSON com o cabeçalho `x-webhook-secret`. Com Make, Zapier, n8n ou Google Apps Script é possível criar eventos na agenda, enviar para um CRM ou abrir conversa numa ferramenta de atendimento. |
 | **Instagram** | O site linka o perfil. A API do Instagram exige conta profissional e app aprovado na Meta. Quando houver, as publicações podem entrar na seção Contato. Até lá, divulgue os posts pelo painel (Blog/Avisos). |
-| **Wellhub / TotalPass** | Ative em “Textos” quando confirmado. A resposta aparece nas perguntas frequentes. |
+| **Wellhub / TotalPass** | Em `convenios`, ou em “Textos” no painel. Com Wellhub ativo aparecem a seção própria e a resposta nas perguntas frequentes. |
 
 ### Medir de onde vêm os alunos
 
@@ -120,7 +126,7 @@ O site guarda a origem de cada visita e a envia junto com pedidos e contatos. As
 
 Use links com UTM nos anúncios, por exemplo:
 
-`https://ctfisico.com.br/campanhas/verao?utm_source=instagram&utm_medium=paid&utm_campaign=verao`
+`https://seudominio.com.br/campanhas/verao?utm_source=instagram&utm_medium=paid&utm_campaign=verao`
 
 ## 6. Estrutura
 
@@ -131,8 +137,9 @@ src/
   app/api/              trial (agendamento), lead (contato), track (estatística)
   components/site/      seções e componentes do site
   components/ui/        componentes shadcn/ui
-  config/business.ts    dados verificados do negócio
-  content/defaults.ts   conteúdo padrão (usado sem banco)
+  config/academia.ts    TODOS os dados da academia (edite aqui)
+  config/business.ts    atalhos derivados (links, endereço completo)
+  content/defaults.ts   conteúdo padrão, montado a partir de academia.ts
   lib/                  conteúdo, horários, WhatsApp, SEO, validação, Supabase
   proxy.ts              proteção de /admin
 supabase/migrations/    esquema do banco
@@ -140,11 +147,11 @@ supabase/migrations/    esquema do banco
 
 ## 7. Imagens
 
-As fotos atuais são **ilustrativas**, do Unsplash (licença gratuita para uso comercial). O site informa isso junto das fotos e no rodapé. Troque-as pelas fotos reais da academia no painel (Galeria, Modalidades e Textos) e desmarque “Imagem ilustrativa”. Use somente fotos próprias ou licenciadas.
+As fotos atuais são **ilustrativas**, do Unsplash (licença gratuita para uso comercial), salvas em WebP em `public/academia/`. O site informa isso junto das fotos e no rodapé. Ao trocar por fotos reais e autorizadas, mude `imagensIlustrativas` para `false`. O Next entrega cada foto em AVIF/WebP no tamanho certo.
 
 ## 8. SEO
 
-O site já tem:
+Enquanto `demonstracao` for `true`, o site pede para **não** ser indexado (meta robots e cabeçalho `X-Robots-Tag`). Ele já tem:
 
 - metadados e Open Graph;
 - dados estruturados `ExerciseGym` (endereço, coordenadas, horários, nota) e `FAQPage`;

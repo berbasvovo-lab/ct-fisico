@@ -7,6 +7,7 @@ import { WaLink } from "@/components/site/wa-link";
 import { WhatsappIcon, btn } from "@/components/site/ui-bits";
 import { waMessages } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
+import { business, cityState } from "@/config/business";
 
 export const revalidate = 300;
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!c) return { robots: { index: false } };
   return {
     title: c.title,
-    description: c.subtitle || `Campanha da CT Físico em Marília – SP.`,
+    description: c.subtitle || `Campanha da ${business.name} em ${cityState}.`,
     alternates: { canonical: `/campanhas/${c.slug}` },
     openGraph: { title: c.title, description: c.subtitle, images: c.imageUrl ? [{ url: c.imageUrl }] : undefined },
   };
@@ -49,7 +50,7 @@ export default async function CampaignPage({ params }: { params: Promise<{ slug:
             </div>
           ) : null}
           {c.couponCode ? (
-            <p className="mt-8 inline-flex items-center gap-3 border border-dashed border-red px-5 py-3 text-white">
+            <p className="mt-8 inline-flex items-center gap-3 border border-dashed border-brand px-5 py-3 text-white">
               Cupom: <strong className="display text-2xl tracking-wider">{c.couponCode}</strong>
             </p>
           ) : null}

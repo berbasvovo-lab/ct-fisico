@@ -37,7 +37,7 @@ export function PageHero({ title, intro, crumbs }: { title: string; intro?: stri
 
 export function EmptyState({ title, text, children }: { title: string; text: string; children?: React.ReactNode }) {
   return (
-    <div className="border-l-4 border-red bg-coal p-8 md:p-12">
+    <div className="border-l-4 border-brand bg-coal p-8 md:p-12">
       <p className="display text-3xl text-white md:text-4xl">{title}</p>
       <p className="mt-3 max-w-xl text-mute">{text}</p>
       {children ? <div className="mt-6">{children}</div> : null}

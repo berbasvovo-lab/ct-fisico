@@ -13,8 +13,8 @@ export interface Consent {
   v: 1;
 }
 
-const COOKIE = "ctf_consent";
-export const CONSENT_EVENT = "ctf:consent";
+const COOKIE = "site_consent";
+export const CONSENT_EVENT = "site:consent";
 
 export function readConsent(): Consent | null {
   if (typeof document === "undefined") return null;
@@ -43,7 +43,7 @@ export interface Attribution {
 
 export function getAttribution(): Attribution {
   if (typeof window === "undefined") return { source: "", medium: "", campaign: "" };
-  const KEY = "ctf_attr";
+  const KEY = "site_attr";
   const stored = sessionStorage.getItem(KEY);
   if (stored) {
     try {
@@ -75,7 +75,7 @@ export function getAttribution(): Attribution {
 }
 
 function sessionId() {
-  const KEY = "ctf_sid";
+  const KEY = "site_sid";
   let id = sessionStorage.getItem(KEY);
   if (!id) {
     id = crypto.randomUUID().replace(/-/g, "");

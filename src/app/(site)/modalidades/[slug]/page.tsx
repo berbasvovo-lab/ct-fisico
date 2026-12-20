@@ -9,7 +9,8 @@ import { Img } from "@/components/site/img";
 import { WaLink, TrackedLink } from "@/components/site/wa-link";
 import { WhatsappIcon, btn } from "@/components/site/ui-bits";
 import { waMessages } from "@/lib/whatsapp";
-import { siteUrl } from "@/config/business";
+import { business, fullAddress, siteUrl } from "@/config/business";
+import { academia } from "@/config/academia";
 import { cn } from "@/lib/utils";
 
 export const revalidate = 300;
@@ -23,10 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const m = (await getContent()).modalities.find((x) => x.slug === slug);
   if (!m) return {};
   return {
-    title: `${m.name} em Marília`,
-    description: `${m.summary} ${m.name} na CT Físico, Av. Maria Fernandes Cavalari, 2022 – Jardim Morumbi, Marília – SP.`,
+    title: `${m.name} em ${business.address.city}`,
+    description: `${m.summary} ${m.name} na ${business.name}, ${fullAddress}.`,
     alternates: { canonical: `/modalidades/${m.slug}` },
-    openGraph: { title: `${m.name} na CT Físico – Marília`, description: m.summary, images: [{ url: m.imageUrl, alt: m.imageAlt }], url: `${siteUrl}/modalidades/${m.slug}` },
+    openGraph: { title: `${m.name} na ${business.name} – ${business.address.city}`, description: m.summary, images: [{ url: m.imageUrl, alt: m.imageAlt }], url: `${siteUrl}/modalidades/${m.slug}` },
   };
 }
 
@@ -46,7 +47,7 @@ export default async function ModalityPage({ params }: { params: Promise<{ slug:
             <div className="relative aspect-[4/3] overflow-hidden bg-coal">
               <Img src={m.imageUrl} alt={m.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" priority />
             </div>
-            <p className="mt-3 text-xs text-mute">Imagem ilustrativa.</p>
+            {academia.imagensIlustrativas ? <p className="mt-3 text-xs text-mute">{academia.imagensAviso}</p> : null}
           </div>
           <div>
             <p className="text-lg leading-relaxed text-white/90">{m.description}</p>
@@ -71,7 +72,7 @@ export default async function ModalityPage({ params }: { params: Promise<{ slug:
             <ul className="mt-8 flex flex-wrap gap-3">
               {others.map((o) => (
                 <li key={o.id}>
-                  <Link href={`/modalidades/${o.slug}`} className="sub inline-flex min-h-12 items-center border border-white/15 px-5 text-lg uppercase text-white transition-colors hover:border-red hover:bg-red-strong">
+                  <Link href={`/modalidades/${o.slug}`} className="sub inline-flex min-h-12 items-center border border-white/15 px-5 text-lg uppercase text-white transition-colors hover:border-brand hover:bg-brand-strong hover:text-on-brand">
                     {o.name}
                   </Link>
                 </li>

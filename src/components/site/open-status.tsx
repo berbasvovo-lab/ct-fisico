@@ -22,11 +22,14 @@ export function OpenBadge({
   special,
   className,
   withCountdown = false,
+  stacked = false,
 }: {
   hours: OpeningHours[];
   special: SpecialHours[];
   className?: string;
   withCountdown?: boolean;
+  /** Situação e próximo horário em duas linhas. */
+  stacked?: boolean;
 }) {
   const s = useOpenStatus(hours, special);
   return (
@@ -34,16 +37,25 @@ export function OpenBadge({
       <span
         aria-hidden
         className={cn(
-          "relative inline-block size-2.5 rounded-full",
-          s === null ? "bg-white/30" : s.open ? "bg-[#22c55e]" : "bg-red",
+          "relative inline-block size-2.5 shrink-0 rounded-full",
+          s === null ? "bg-white/30" : s.open ? "bg-[#22c55e]" : "bg-[#ef4444]",
         )}
       >
         {s?.open ? <span className="absolute inset-0 animate-ping rounded-full bg-[#22c55e]/60 motion-reduce:hidden" /> : null}
       </span>
-      <span>{s === null ? "Verificando horário…" : s.label}</span>
-      {withCountdown && s && !s.open && s.minutesUntilChange !== null ? (
-        <span className="text-mute">· faltam {fmtDuration(s.minutesUntilChange)}</span>
-      ) : null}
+      {stacked && s ? (
+        <span>
+          <span className="block">{s.state}</span>
+          <span className="block text-sm font-medium normal-case text-mute">{s.next}</span>
+        </span>
+      ) : (
+        <span>
+          {s === null ? "Verificando horário…" : s.label}
+          {withCountdown && s && s.minutesUntilChange !== null ? (
+            <span className="whitespace-nowrap text-mute"> · {s.open ? "fecha em" : "faltam"} {fmtDuration(s.minutesUntilChange)}</span>
+          ) : null}
+        </span>
+      )}
     </span>
   );
 }
