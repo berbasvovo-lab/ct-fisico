@@ -12,7 +12,8 @@
  *  Fontes consultadas em 19/12/2026:
  *  - Google Maps: "Oficial Fit - Centro de Treinamento Personalizado"
  *    (endereço, telefone, horários, coordenadas, nota)
- *  - Wellhub: "Academia Oficial Fit" (horários, modalidades, comodidades, nota)
+ *  - Wellhub: "Academia Oficial Fit" (horários, comodidades, nota)
+ *  - Modalidades (Funcional e Kickboxing): informadas pelo responsável do projeto
  *  - Instagram @oficialfit.marilia e Facebook /oficialfitsp (logotipo e cores)
  *  - Página oficial de vendas, na Next Fit (planos e preços) e agenda online
  *    oficial (aula experimental), ambas no link da bio do Instagram
@@ -31,10 +32,10 @@ const manhaETarde: Periodo[] = [
 
 /** Imagens do site (pasta public/academia). Dimensões livres: o Next gera AVIF/WebP no tamanho certo. */
 const imagens = {
-  hero: { src: "/academia/hero.webp", alt: "Atleta de musculação em pé diante de um fundo escuro" },
-  sobre: { src: "/academia/sobre.webp", alt: "Sala de musculação com racks e iluminação verde" },
-  musculacao: { src: "/academia/musculacao.webp", alt: "Mulher treinando pernas no aparelho leg press" },
-  fisiculturismo: { src: "/academia/fisiculturismo.webp", alt: "Atleta de costas em pose de fisiculturismo" },
+  hero: { src: "/academia/hero.webp", alt: "Atleta em pé diante de um fundo escuro" },
+  sobre: { src: "/academia/sobre.webp", alt: "Sala de treino com racks e iluminação verde" },
+  funcional: { src: "/academia/funcional.webp", alt: "Homem treinando com cordas navais diante de um espelho" },
+  kickboxing: { src: "/academia/kickboxing.webp", alt: "Dois lutadores treinando, um deles acertando um chute alto" },
   halteres: { src: "/academia/galeria-halteres.webp", alt: "Fileira de halteres em um suporte" },
   barras: { src: "/academia/galeria-barras.webp", alt: "Barras e halteres em preto e branco" },
   rack: { src: "/academia/galeria-rack.webp", alt: "Rack de agachamento com barra e anilhas" },
@@ -56,7 +57,7 @@ export const academia = {
   assinatura: "Centro de Treinamento Personalizado",
   /** Outros nomes públicos, para os dados estruturados (Schema.org). */
   outrosNomes: ["Oficial Fit", "Oficial Fit - Centro de Treinamento Personalizado"],
-  segmento: "Academia de musculação e fisiculturismo",
+  segmento: "Academia de treinamento funcional e kickboxing",
   /** Usado em nomes de arquivo exportados pelo painel. */
   identificador: "oficial-fit",
 
@@ -158,44 +159,43 @@ export const academia = {
     wellhubTexto:
       "A Oficial Fit é parceira do Wellhub (antigo Gympass). Se a sua empresa oferece o benefício, você pode treinar aqui a partir do plano Basic.",
     wellhubItens: [
-      "Musculação e fisiculturismo",
-      "Sem agendamento para treinar",
+      "Confirme com a recepção as modalidades incluídas",
       "A assinatura é feita no Wellhub, pela sua empresa",
     ],
   },
 
   // --- Modalidades ---------------------------------------------------------------
-  modalidadesIntro: "Treino de força para quem está começando e para quem já tem experiência. Toque em uma modalidade para ver os detalhes.",
+  modalidadesIntro: "Treinamento funcional e kickboxing, para quem está começando e para quem já tem experiência. Toque em uma modalidade para ver os detalhes.",
   modalidades: [
     {
-      id: "musculacao",
-      slug: "musculacao",
-      name: "Musculação",
-      summary: "Treino de força com máquinas e pesos livres, no seu ritmo.",
+      id: "funcional",
+      slug: "funcional",
+      name: "Funcional",
+      summary: "Exercícios com movimentos do dia a dia, que trabalham o corpo todo.",
       description:
-        "A musculação usa máquinas, barras e halteres para desenvolver força e resistência muscular. Carga, séries e descanso são ajustados ao nível de cada pessoa, por isso serve tanto para quem nunca treinou quanto para quem já tem uma rotina de treinos.",
-      benefits: ["Ganho de força", "Aumento e manutenção da massa muscular", "Apoio à postura e às articulações", "Mais disposição no dia a dia"],
+        "O treinamento funcional usa movimentos naturais, como agachar, empurrar, puxar e saltar, para trabalhar força, equilíbrio, coordenação e fôlego no mesmo treino. Os exercícios podem ser adaptados ao nível de cada pessoa, por isso serve tanto para quem nunca treinou quanto para quem já tem uma rotina.",
+      benefits: ["Força e resistência", "Equilíbrio e coordenação", "Condicionamento físico", "Mais disposição no dia a dia"],
       audience: "Iniciantes e praticantes de todos os níveis.",
       schedule: [],
-      scheduleNote: "Durante todo o horário de funcionamento.",
-      imageUrl: imagens.musculacao.src,
-      imageAlt: imagens.musculacao.alt,
+      scheduleNote: "Consulte os dias e horários pelo WhatsApp.",
+      imageUrl: imagens.funcional.src,
+      imageAlt: imagens.funcional.alt,
       sort: 1,
       published: true,
     },
     {
-      id: "fisiculturismo",
-      slug: "fisiculturismo",
-      name: "Fisiculturismo",
-      summary: "Treino voltado a volume, simetria e definição muscular.",
+      id: "kickboxing",
+      slug: "kickboxing",
+      name: "Kickboxing",
+      summary: "Luta em pé, com socos e chutes, que também melhora o condicionamento.",
       description:
-        "O fisiculturismo usa a musculação para construir o físico: volume, proporção entre os grupos musculares e definição. O treino é dividido por grupos musculares, com progressão de carga planejada e atenção ao descanso e à alimentação. Pode ser um objetivo pessoal ou a preparação para competir.",
-      benefits: ["Hipertrofia muscular", "Simetria e proporção", "Definição muscular", "Disciplina de treino a longo prazo"],
-      audience: "Quem já treina e quer evoluir o físico com um objetivo definido.",
+        "O kickboxing combina técnicas de soco e de chute. O treino costuma alternar aquecimento, técnica e exercícios de condicionamento, e desenvolve agilidade, coordenação e resistência. Pode ser praticado como esporte, como defesa pessoal ou só para cuidar do corpo.",
+      benefits: ["Condicionamento cardiorrespiratório", "Agilidade e coordenação", "Noções de defesa pessoal", "Disciplina e foco"],
+      audience: "Quem quer aprender uma luta ou fugir do treino tradicional.",
       schedule: [],
-      scheduleNote: "Durante todo o horário de funcionamento.",
-      imageUrl: imagens.fisiculturismo.src,
-      imageAlt: imagens.fisiculturismo.alt,
+      scheduleNote: "Consulte os dias e horários pelo WhatsApp.",
+      imageUrl: imagens.kickboxing.src,
+      imageAlt: imagens.kickboxing.alt,
       sort: 2,
       published: true,
     },
@@ -206,7 +206,7 @@ export const academia = {
    * Valores da página oficial de vendas da academia (Next Fit), em 19/12/2026.
    * Sem planos publicados, a seção vira consulta de valores pelo WhatsApp.
    */
-  planosObservacao: "Valores da página oficial de vendas da academia, consultados em 19/12/2026. Podem mudar: confirme antes de se matricular.",
+  planosObservacao: "Valores da página oficial de vendas da academia, consultados em 19/12/2026. Podem mudar: confirme o preço e as modalidades incluídas antes de se matricular.",
   planos: [
     {
       id: "mensal",
@@ -215,7 +215,7 @@ export const academia = {
       priceCents: 12990,
       priceSuffix: "/mês",
       durationLabel: "1 mês",
-      benefits: ["Musculação"],
+      benefits: [], // falta confirmar quais modalidades o plano inclui
       paymentMethods: "À vista",
       conditions: "Taxa de adesão de R$ 50,00.",
       highlight: false,
@@ -229,7 +229,7 @@ export const academia = {
       priceCents: 9990,
       priceSuffix: "/mês",
       durationLabel: "6 meses",
-      benefits: ["Musculação"],
+      benefits: [], // falta confirmar quais modalidades o plano inclui
       paymentMethods: "Em até 6x, no total de R$ 599,40",
       conditions: "Taxa de adesão de R$ 50,00.",
       highlight: true,
@@ -246,7 +246,7 @@ export const academia = {
 
   // --- Comodidades (ícones disponíveis em components/site/amenity-icon.tsx) ------------
   comodidades: [
-    { label: "Espaço para musculação", icon: "halter", published: true },
+    { label: "Espaço para musculação", icon: "halter", published: false },
     { label: "Armários", icon: "armario", published: true },
     { label: "Chuveiros", icon: "chuveiro", published: true },
     { label: "Itens de higiene pessoal", icon: "higiene", published: true },
@@ -263,8 +263,8 @@ export const academia = {
   galeria: [
     { id: "g1", category: "equipamentos", type: "image", url: imagens.halteres.src, posterUrl: "", alt: imagens.halteres.alt, illustrative: true, sort: 1, published: true },
     { id: "g2", category: "equipamentos", type: "image", url: imagens.barras.src, posterUrl: "", alt: imagens.barras.alt, illustrative: true, sort: 2, published: true },
-    { id: "g3", category: "musculacao", type: "image", url: imagens.rack.src, posterUrl: "", alt: imagens.rack.alt, illustrative: true, sort: 3, published: true },
-    { id: "g4", category: "musculacao", type: "image", url: imagens.treino.src, posterUrl: "", alt: imagens.treino.alt, illustrative: true, sort: 4, published: true },
+    { id: "g3", category: "equipamentos", type: "image", url: imagens.rack.src, posterUrl: "", alt: imagens.rack.alt, illustrative: true, sort: 3, published: true },
+    { id: "g4", category: "equipamentos", type: "image", url: imagens.treino.src, posterUrl: "", alt: imagens.treino.alt, illustrative: true, sort: 4, published: true },
   ] as GalleryItem[],
 
   // --- Textos ---------------------------------------------------------------------------
@@ -277,7 +277,7 @@ export const academia = {
     heroBotaoWhatsapp: "Falar pelo WhatsApp",
     sobreTitulo: "Uma academia no Jardim Nazareth",
     sobreParagrafos: [
-      "A Oficial Fit é uma academia localizada no Jardim Nazareth, em Marília-SP, dedicada à prática de musculação e fisiculturismo.",
+      "A Oficial Fit é uma academia localizada no Jardim Nazareth, em Marília-SP, dedicada ao treinamento funcional e ao kickboxing.",
       "Nosso espaço recebe pessoas em diferentes etapas da sua jornada de treinamento, desde quem está começando até quem já possui experiência.",
     ],
     sobreDestaques: [
@@ -288,7 +288,7 @@ export const academia = {
       { title: "Avaliação física com bioimpedância", text: "Citada em promoção de novembro/2026. Confirmar em quais planos está incluída.", published: false },
       { title: "Nossa história", text: "Texto a confirmar com a academia.", published: false },
     ],
-    rodape: "Musculação e fisiculturismo no Jardim Nazareth, em Marília – SP.",
+    rodape: "Funcional e kickboxing no Jardim Nazareth, em Marília – SP.",
     instagramTitulo: "Treinos, dicas e avisos no Instagram",
     instagramTexto: "Acompanhe a rotina da academia e as novidades.",
     ogLinha1: "SEU TREINO",
@@ -319,28 +319,28 @@ export const academia = {
       id: "objetivo",
       titulo: "Qual é o seu principal objetivo?",
       opcoes: [
-        { id: "rotina", texto: "Criar uma rotina e ter mais disposição", pesos: { musculacao: 3 } },
-        { id: "forca", texto: "Ganhar força", pesos: { musculacao: 3, fisiculturismo: 1 } },
-        { id: "massa", texto: "Ganhar massa muscular", pesos: { musculacao: 2, fisiculturismo: 2 } },
-        { id: "fisico", texto: "Esculpir o físico: volume, simetria e definição", pesos: { fisiculturismo: 4 } },
+        { id: "rotina", texto: "Criar uma rotina e ter mais disposição", pesos: { funcional: 3 } },
+        { id: "forca", texto: "Ganhar força e resistência", pesos: { funcional: 3, kickboxing: 1 } },
+        { id: "luta", texto: "Aprender uma luta", pesos: { kickboxing: 5 } },
+        { id: "energia", texto: "Gastar energia e aliviar o estresse", pesos: { kickboxing: 3, funcional: 1 } },
       ],
     },
     {
-      id: "experiencia",
-      titulo: "Qual é a sua experiência com treino?",
+      id: "estilo",
+      titulo: "Que tipo de treino prende você?",
       opcoes: [
-        { id: "comecando", texto: "Estou começando agora", pesos: { musculacao: 4 } },
-        { id: "voltando", texto: "Já treinei e quero voltar", pesos: { musculacao: 3 } },
-        { id: "experiente", texto: "Treino há bastante tempo", pesos: { musculacao: 1, fisiculturismo: 3 } },
+        { id: "variado", texto: "Exercícios variados, um diferente do outro", pesos: { funcional: 3 } },
+        { id: "tecnica", texto: "Aprender técnica e evoluir golpe a golpe", pesos: { kickboxing: 3 } },
+        { id: "tanto-faz", texto: "Ainda não sei, quero experimentar", pesos: { funcional: 1, kickboxing: 1 } },
       ],
     },
     {
-      id: "dedicacao",
-      titulo: "Como você quer encaixar o treino na semana?",
+      id: "foco",
+      titulo: "O que você mais quer melhorar?",
       opcoes: [
-        { id: "leve", texto: "2 ou 3 vezes, sem complicar", pesos: { musculacao: 3 } },
-        { id: "frequente", texto: "4 ou mais vezes, com constância", pesos: { musculacao: 2, fisiculturismo: 2 } },
-        { id: "focado", texto: "Treino dividido, com descanso e alimentação planejados", pesos: { fisiculturismo: 3 } },
+        { id: "movimento", texto: "Equilíbrio, postura e movimento", pesos: { funcional: 3 } },
+        { id: "folego", texto: "Fôlego e condicionamento", pesos: { funcional: 2, kickboxing: 2 } },
+        { id: "reflexo", texto: "Agilidade, reflexo e confiança", pesos: { kickboxing: 3 } },
       ],
     },
   ] as { id: string; titulo: string; opcoes: { id: string; texto: string; pesos: Record<string, number> }[] }[],
@@ -357,14 +357,14 @@ export const academia = {
 
   // --- SEO ---------------------------------------------------------------------------------------
   seo: {
-    titulo: "Academia Oficial Fit | Musculação em Marília - SP",
-    /** Títulos das páginas internas: "Musculação em Marília | Oficial Fit Marília". */
+    titulo: "Academia Oficial Fit | Funcional e Kickboxing em Marília - SP",
+    /** Títulos das páginas internas: "Kickboxing em Marília | Oficial Fit Marília". */
     sufixo: "Oficial Fit Marília",
     descricao:
       "Conheça a Academia Oficial Fit no Jardim Nazareth, em Marília-SP. Confira nossa estrutura, horários, modalidades e entre em contato pelo WhatsApp.",
     palavrasChave: [
       "Academia Oficial Fit", "Oficial Fit Marília", "Academia em Marília", "Academia Jardim Nazareth",
-      "Musculação em Marília", "Fisiculturismo em Marília", "Academia com Wellhub em Marília", "Academia perto de mim",
+      "Treinamento funcional em Marília", "Kickboxing em Marília", "Academia com Wellhub em Marília", "Academia perto de mim",
     ],
   },
 

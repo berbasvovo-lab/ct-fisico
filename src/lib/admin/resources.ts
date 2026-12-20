@@ -121,7 +121,7 @@ export const RESOURCES: ResourceDef[] = [
         options: [
           { value: "fachada", label: "Fachada" },
           { value: "recepcao", label: "Recepção" },
-          { value: "musculacao", label: "Musculação" },
+          { value: "funcional", label: "Funcional" },
           { value: "equipamentos", label: "Equipamentos" },
           { value: "cardio", label: "Cardio" },
           { value: "vestiarios", label: "Vestiários" },

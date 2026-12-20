@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Primary: moradores de Marília – SP, principalmente da região do Jardim Nazareth, que procuram uma academia de musculação. Decidem quase sempre pelo celular. Precisam saber se a academia serve para a rotina (horários, modalidades, valores, localização) e falar com a recepção pelo WhatsApp.
+Primary: moradores de Marília – SP, principalmente da região do Jardim Nazareth, que procuram treinamento funcional ou kickboxing. Decidem quase sempre pelo celular. Precisam saber se a academia serve para a rotina (horários, modalidades, valores, localização) e falar com a recepção pelo WhatsApp.
 
 ## Product Purpose
 
@@ -16,7 +16,7 @@ Demonstração comercial de site para a Academia Oficial Fit. Ainda não é o si
 
 ## Positioning
 
-- Musculação e fisiculturismo; a academia se apresenta como centro de treinamento personalizado.
+- Funcional e kickboxing; a academia se apresenta como centro de treinamento personalizado.
 - Dois turnos por dia útil (06h–10h e 16h–21h) e sábado de manhã.
 - Parceira do Wellhub.
 

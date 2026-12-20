@@ -79,7 +79,7 @@ create table if not exists public.teachers (
 
 create table if not exists public.gallery_items (
   id uuid primary key default gen_random_uuid(),
-  category text not null check (category in ('fachada','recepcao','musculacao','equipamentos','cardio','vestiarios','estacionamento','ambiente')),
+  category text not null check (category in ('fachada','recepcao','funcional','equipamentos','cardio','vestiarios','estacionamento','ambiente')),
   type text not null default 'image' check (type in ('image','video','tour360')),
   url text not null,
   poster_url text not null default '',

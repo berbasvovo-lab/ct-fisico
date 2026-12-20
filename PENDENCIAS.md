@@ -12,7 +12,7 @@ Todos os dados do site ficam em `src/config/academia.ts`. O que não foi confirm
 | Telefone e WhatsApp | (14) 99754-9577 | Google Maps, Wellhub, link da bio do Instagram |
 | Coordenadas | -22.1531828, -49.9512708 | Ficha do Google Maps |
 | Horário | Seg a sex 06h–10h e 16h–21h · Sáb 08h–11h · Dom fechado | Google Maps e Wellhub |
-| Modalidades | Musculação e Fisiculturismo | Wellhub |
+| Modalidades | Funcional e Kickboxing | Informado pelo responsável do projeto (o Wellhub e a página de vendas mostram outras, ver item 9) |
 | Comodidades | Armários, chuveiros, itens de higiene pessoal, Wi-Fi | Wellhub |
 | Nota no Google | 4,9 com 27 avaliações | Google Maps, em 19/12/2026 |
 | Nota no Wellhub | 4,71 com 21 avaliações (o briefing trazia 4,65 com 17) | Wellhub, em 19/12/2026 |
@@ -30,7 +30,7 @@ Todos os dados do site ficam em `src/config/academia.ts`. O que não foi confirm
 6. **Nome principal.** "Academia Oficial Fit" (Wellhub) ou "Oficial Fit - Centro de Treinamento Personalizado" (Google e fachada).
 7. **E-mail.** Há dois públicos: `academiaoficialfit.marilia@gmail.com` e `academia.oficialfitmarilia@gmail.com`. Nenhum foi colocado no site.
 8. **Professores.** Comentários no Google citam "Henrique". Faltam nome completo, CREF, foto e autorização; a seção fica oculta.
-9. **Funcional.** Um post do Instagram fala de treino funcional, mas as fichas não listam essa modalidade.
+9. **Modalidades.** O site mostra só Funcional e Kickboxing. O Wellhub ainda lista Musculação e Fisiculturismo, e a página de vendas lista Musculação: pedir a atualização. Confirmar os dias e horários de cada aula, quais modalidades entram em cada plano e quais o Wellhub cobre.
 10. **Benefícios.** Avaliação física com bioimpedância, avaliação nutricional, pausa do plano e 10% de desconto em produtos apareceram só na promoção de novembro.
 11. **História, estacionamento, acessibilidade, formas de pagamento, cancelamento, documentos, idade mínima e TotalPass.**
 12. **Feriados**, para o aviso de horário especial.
@@ -55,8 +55,8 @@ Mude `demonstracao` para `false` em `src/config/academia.ts`. Isso libera a inde
 | --- | --- |
 | hero.webp | 1754475172820-6053bbed3b25 |
 | sobre.webp | 1709315969349-1a43dea3efdc |
-| musculacao.webp | 1434682772747-f16d3ea162c3 |
-| fisiculturismo.webp | 1770628086880-db5ab893c420 |
+| funcional.webp | 1669322779651-5ca89652492e |
+| kickboxing.webp | 1575800605380-ca1d27744f2c |
 | galeria-halteres.webp | 1576678927484-cc907957088c |
 | galeria-barras.webp | 1722925541321-f52d45b29c17 |
 | galeria-rack.webp | 1674834727206-4bc272bfd8da |

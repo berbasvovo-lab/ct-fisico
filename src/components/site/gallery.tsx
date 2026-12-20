@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export const CATEGORY_LABELS: Record<GalleryCategory, string> = {
   fachada: "Fachada",
   recepcao: "Recepção",
-  musculacao: "Musculação",
+  funcional: "Funcional",
   equipamentos: "Equipamentos",
   cardio: "Cardio",
   vestiarios: "Vestiários",

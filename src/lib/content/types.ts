@@ -55,7 +55,7 @@ export interface Teacher {
 export type GalleryCategory =
   | "fachada"
   | "recepcao"
-  | "musculacao"
+  | "funcional"
   | "equipamentos"
   | "cardio"
   | "vestiarios"
